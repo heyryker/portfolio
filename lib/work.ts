@@ -17,6 +17,7 @@ export const CASE_STUDIES = [
   { slug: "editorial", label: "EDITORIAL", name: "SixFifty", area: "Editorial design" },
   { slug: "lately-at-lucid", label: "PRODUCT LAUNCH", name: "Lately @ Lucid", area: "Launch campaign" },
   { slug: "ai-transformation", label: "BRAND FILM", name: "Lucid AI film", area: "Art direction" },
+  { slug: "tru-fru", label: "PR PACKAGING", name: "Trü Frü", area: "Packaging design" },
   // Motion was one study until 2026-11-11; it is now split by client.
   // /work/motion redirects to the TRON one (next.config.ts).
   { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
