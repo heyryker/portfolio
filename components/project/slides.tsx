@@ -85,12 +85,12 @@ function GallerySlide({ children, slide }: { children?: React.ReactNode; slide?:
   return <div className="project-slide project-slide-row">{children}</div>;
 }
 
-function VideoSlide({ src, poster, alt, caption }: SlideProps & { poster?: string }) {
+function VideoSlide({ src, poster, alt, caption, silent }: SlideProps & { poster?: string; silent?: boolean }) {
   return (
     <figure className="project-slide">
       {src ? (
         <div className="project-slide-media project-slide-video">
-          <LazyVideo src={src} poster={poster} alt={alt} className="h-full w-full object-cover" />
+          <LazyVideo src={src} poster={poster} alt={alt} silent={silent} className="h-full w-full object-cover" />
         </div>
       ) : (
         <Placeholder label={alt.replace(/^TODO\(ryker\):\s*/i, "")} className="project-slide-media" />
