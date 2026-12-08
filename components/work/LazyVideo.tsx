@@ -21,11 +21,14 @@ export function LazyVideo({
   poster,
   alt,
   className,
+  silent,
 }: {
   src: string;
   poster?: string;
   alt: string;
   className?: string;
+  /** No sound track (e.g. a GIF turned into a video), so no sound button. */
+  silent?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
@@ -97,15 +100,17 @@ export function LazyVideo({
         preload="none"
         className={className}
       />
-      <button
-        type="button"
-        onClick={toggle}
-        aria-pressed={!muted}
-        aria-label={muted ? "Turn sound on" : "Turn sound off"}
-        className="video-sound"
-      >
-        <Icon name={muted ? "volume_off" : "volume_up"} className="size-6" />
-      </button>
+      {silent ? null : (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={!muted}
+          aria-label={muted ? "Turn sound on" : "Turn sound off"}
+          className="video-sound"
+        >
+          <Icon name={muted ? "volume_off" : "volume_up"} className="size-6" />
+        </button>
+      )}
     </div>
   );
 }

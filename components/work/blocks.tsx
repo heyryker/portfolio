@@ -51,11 +51,11 @@ export function Figure({ src, alt, caption, width = 2400, height = 1350, narrow 
 }
 
 /** A full-bleed, muted, looping video. Lazy: it only loads once near the screen. */
-export function Video({ src, poster, alt, caption }: Media & { poster?: string }) {
+export function Video({ src, poster, alt, caption, silent }: Media & { poster?: string; silent?: boolean }) {
   return (
     <figure className="my-11">
       {src ? (
-        <LazyVideo src={src} poster={poster} alt={alt} className="h-auto w-full" />
+        <LazyVideo src={src} poster={poster} alt={alt} silent={silent} className="h-auto w-full" />
       ) : (
         <Placeholder label={alt.replace(/^TODO\(ryker\):\s*/i, "")} className="h-[calc(var(--grid-cell)*12)]" />
       )}
