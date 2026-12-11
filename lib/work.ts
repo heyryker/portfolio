@@ -9,20 +9,19 @@ import type { MDXContent } from "mdx/types";
  * `{ slug: "email", label: "EMAIL" }` after EDITORIAL.
  */
 export const CASE_STUDIES = [
-  // Ordered so the flagship work comes first: the system other teams build
-  // on, the most original identity, then editorial (interviewers gravitate
-  // to it), then the launch with real numbers. Side projects (this site's own
-  // build included) live only in the blog: see `blogOnly` in lib/blog.ts.
-  { slug: "tron", label: "BRAND GUIDES", name: "TRON DAO", area: "Brand development" },
+  // Ryker's order (2026-12-11). The first six show on the landing page before
+  // "+ More projects". Side projects (this site's own build included) live
+  // only in the blog: see `blogOnly` in lib/blog.ts.
+  // Motion was one study until 2026-11-11; it is now split by client
+  // (lucid-suite, tron-partner-ads). /work/motion redirects to the TRON one.
   { slug: "hackathon", label: "EVENT BRANDING", name: "Lucid Hackathon", area: "Event branding" },
   { slug: "editorial", label: "EDITORIAL", name: "SixFifty", area: "Editorial design" },
-  { slug: "lately-at-lucid", label: "PRODUCT LAUNCH", name: "Lately @ Lucid", area: "Launch campaign" },
-  { slug: "ai-transformation", label: "BRAND FILM", name: "Lucid AI film", area: "Art direction" },
-  { slug: "tru-fru", label: "PR PACKAGING", name: "Trü Frü", area: "Packaging design" },
-  // Motion was one study until 2026-11-11; it is now split by client.
-  // /work/motion redirects to the TRON one (next.config.ts).
-  { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
+  { slug: "tron", label: "BRAND GUIDES", name: "TRON DAO", area: "Brand development" },
   { slug: "lucid-suite", label: "PRODUCT VIDEO", name: "Lucid Suite", area: "Motion art direction" },
+  { slug: "tru-fru", label: "PR PACKAGING", name: "Trü Frü", area: "Packaging design" },
+  { slug: "lately-at-lucid", label: "PRODUCT LAUNCH", name: "Lately @ Lucid", area: "Launch campaign" },
+  { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
+  { slug: "ai-transformation", label: "BRAND FILM", name: "Lucid AI film", area: "Art direction" },
 ] as const;
 
 export type CaseStudySlug = (typeof CASE_STUDIES)[number]["slug"];
