@@ -16,7 +16,8 @@ export type ProjectCard = {
 
 /**
  * Every project as a card: the case studies first, in their landing order,
- * then the blog posts, newest first. Used on the landing page and down the
+ * then the blog posts, newest first, leaving out the `blogOnly` ones (those
+ * are only listed on /blog). Used on the landing page and down the
  * left side of every project screen.
  */
 export async function getProjectCards(): Promise<ProjectCard[]> {
@@ -28,7 +29,7 @@ export async function getProjectCards(): Promise<ProjectCard[]> {
       return { href: `/work/${slug}`, image, title: name, summary: meta.summary, tags: meta.tags ?? [] };
     }),
   );
-  const posts = getPosts().map((p) => ({ href: `/blog/${p.slug}`, image: p.cover, title: p.title, summary: p.summary, tags: p.tags }));
+  const posts = getPosts().filter((p) => !p.blogOnly).map((p) => ({ href: `/blog/${p.slug}`, image: p.cover, title: p.title, summary: p.summary, tags: p.tags }));
   return [...cases.filter((c): c is ProjectCard => !!c), ...posts];
 }
 

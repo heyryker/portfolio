@@ -112,7 +112,7 @@ export async function AboutView() {
           a film shot on an LED stage
         </Link>
         , and{" "}
-        <Link href="/work/this-site" className={link}>
+        <Link href="/blog/this-site" className={link}>
           this site
         </Link>
         , built by writing its brand system for an AI agent.
