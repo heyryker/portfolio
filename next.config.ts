@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/work/motion", destination: "/work/tron-partner-ads", permanent: false },
       // Lately @ Lucid moved from the blog to the case studies on 2026-11-11.
       { source: "/blog/lately-at-lucid", destination: "/work/lately-at-lucid", permanent: false },
+      // This site's own case study became a blog post on 2026-12-11.
+      { source: "/work/this-site", destination: "/blog/this-site", permanent: false },
     ];
   },
   partialPrefetching: true,

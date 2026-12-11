@@ -9,9 +9,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { LandingMarker } from "@/components/work/LandingMarker";
 import { ABOUT_CARD, getProjectCards } from "@/lib/projects";
 
-/** Project cards shown before "+ More projects", to keep the focus on the main work. */
-const FEATURED = 7;
-
 export const metadata: Metadata = pageMetadata({
   description: SITE_DESCRIPTION,
   path: "/",
@@ -78,8 +75,8 @@ export default async function Home() {
           </a>
         </p>
         <section aria-label="Projects" className="landing-cards">
-          {/* About me on top, then the featured projects; the rest wait behind the pill. */}
-          <ProjectCards items={[ABOUT_CARD, ...cards]} initial={FEATURED + 1} />
+          {/* About me on top, then every project. Side projects are only on /blog. */}
+          <ProjectCards items={[ABOUT_CARD, ...cards]} />
         </section>
       </main>
       <LandingMarker />

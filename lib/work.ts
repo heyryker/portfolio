@@ -11,7 +11,8 @@ import type { MDXContent } from "mdx/types";
 export const CASE_STUDIES = [
   // Ordered so the flagship work comes first: the system other teams build
   // on, the most original identity, then editorial (interviewers gravitate
-  // to it), then the launch with real numbers. This site's own build is last.
+  // to it), then the launch with real numbers. Side projects (this site's own
+  // build included) live only in the blog: see `blogOnly` in lib/blog.ts.
   { slug: "tron", label: "BRAND GUIDES", name: "TRON DAO", area: "Brand development" },
   { slug: "hackathon", label: "EVENT BRANDING", name: "Lucid Hackathon", area: "Event branding" },
   { slug: "editorial", label: "EDITORIAL", name: "SixFifty", area: "Editorial design" },
@@ -22,7 +23,6 @@ export const CASE_STUDIES = [
   // /work/motion redirects to the TRON one (next.config.ts).
   { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
   { slug: "lucid-suite", label: "PRODUCT VIDEO", name: "Lucid Suite", area: "Motion art direction" },
-  { slug: "this-site", label: "DESIGN SYSTEM", name: "heyryker.com", area: "Brand system for an AI agent" },
 ] as const;
 
 export type CaseStudySlug = (typeof CASE_STUDIES)[number]["slug"];

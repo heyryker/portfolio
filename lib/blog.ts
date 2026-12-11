@@ -30,6 +30,12 @@ type PostMeta = {
   tags: string[];
   /** Points for the "AI summary" button (components/AiSummary.tsx). */
   aiSummary: string[];
+  /**
+   * `blogOnly: true` keeps a post off the landing page and the project list
+   * beside every project, so it's only listed on /blog. For side projects
+   * and smaller pieces, to keep the homepage on the main work.
+   */
+  blogOnly: boolean;
 };
 
 export type Post = PostMeta & { source: string };
@@ -90,6 +96,7 @@ function readPost(slug: string): Post {
     ...(data.coverFit === "contain" && { coverFit: "contain" as const }),
     tags: Array.isArray(data.tags) ? data.tags : [],
     aiSummary: Array.isArray(data.aiSummary) ? data.aiSummary : [],
+    blogOnly: data.blogOnly === "true",
     source: body,
   };
 }
