@@ -213,10 +213,11 @@ a.name-time-name:focus-visible {
   }
 }
 
-/* The resume pill under my name and time. */
+/* The Resume and Blog pills under my name and time. */
 .landing-actions {
   display: flex;
   justify-content: center;
+  gap: 12px;
   margin-top: clamp(28px, 5svh, 48px);
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RESUME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, absoluteUrl, pageKeywords, pageMetadata, person } from "@/lib/site";
 import { Icon } from "@/components/Icon";
@@ -76,6 +77,9 @@ export default async function Home() {
             <Icon name="arrow_outward" className="size-[0.9em] text-[#767676]" />
             <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
+          <Link href="/blog" className="menu-pill">
+            Blog
+          </Link>
         </p>
         <section aria-label="Projects" className="landing-cards">
           {/* About me on top, then the featured projects; the rest wait behind the pill. Side projects are only on /blog. */}
