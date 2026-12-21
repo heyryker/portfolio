@@ -1,0 +1,101 @@
+export const meta = {
+  title: "Lucid email component library",
+  seoTitle: "Lucid email component library: a Figma design system for marketing, newsletter and transactional email",
+  summary: "I designed and built Lucid's email system as one Figma component library: 51 component sets, two toggles, and every email from onboarding to the monthly newsletter.",
+  aiSummary: [
+    "Ryker was lead designer on Lucid Software's 2026 email component library and built the whole system as components in Figma.",
+    "It replaced three separate toolboxes (general, newsletter and transactional) with one library of 51 component sets and 316 variants, after Lucid revamped its in-product UI.",
+    "Every component has a Dark mode toggle and a Mobile toggle, so an email is built once and switched, not rebuilt. Type is one family (Inter), and all color comes from Lucid's global brand styles.",
+    "The layout gives more of the email to the work: less side padding, full-bleed images at fixed ratios, bigger headlines and bigger buttons.",
+    "The rules are written into the file in plain language. The next step is a Figma agent or Claude, through MCP, assembling standard emails from the library.",
+  ],
+  role: "Lead Designer",
+  client: "Lucid Software",
+  year: "2026",
+  tags: ["Design systems", "Figma components", "Email design", "AI workflows", "B2B SaaS"],
+  // The promo reel leads the slides; the hero still feeds the landing card and share image.
+  hideHeroSlide: true,
+  hero: { src: "/work/email-library/email-library-hero.webp", alt: "Five Lucid emails side by side on light gray: Welcome aboard, a Powering work with AI keynote invitation, a Now that's impressive activity recap, Become a Lucidchart pro and Connect your AI tools to Lucid" },
+}
+
+## The brief
+
+Lucid had just revamped its in-product UI, and the emails no longer looked like the product they were selling. They were built from three separate Figma toolboxes, one each for general, newsletter and transactional email. The toolboxes were broad but loose, and three sources meant three ways to drift.
+
+I led the refresh and built the new system myself as one Figma component library. The goal was simple: fewer pieces, tighter design, and standard emails that get assembled instead of designed from scratch.
+
+<Video src="/work/email-library/email-library-before-after-motion.mp4" poster="/work/email-library/email-library-before-after-motion-poster.webp" alt="A 22-second promo reel with music on charcoal: an old re-engagement email wipes into the new one with a much larger headline; a close-up of an email edge where a red spacing redline shrinks the side padding from 60px to 30px; the primary button grows an external-link icon and a cursor hovers it; a properties panel flips Dark mode and Mobile switches as the example email turns dark and narrows, then all four renders line up; a Claude and Figma MCP prompt asks for a webinar invite and an email assembles block by block into all four renders; five finished emails deal up and the card reads One library. Built in Figma." caption="Half the padding, a new primary button, four renders from two switches, and an AI-ready library." title="Lucid email library: before and after" description="A 22-second promo reel, set to an original track, on Lucid's email component library, which Ryker Marble designed and built in Figma: side padding cut from 60px to 30px, a primary button with an icon, light and dark renders for desktop and mobile from two component switches, and a Claude and Figma MCP prompt drafting an email from the library." duration="PT22S" uploadDate="2026-12-21" />
+
+<Figure src="/work/email-library/email-library-old-layouts.webp" width={4096} height={2803} bg="#fff" alt="The old toolbox's layout examples: rows of desktop and mobile email templates with Headline-L placeholder text, in white, light gray, dark gray, bright blue and pale blue color blocks" caption="Before: layout examples from the old general email toolbox." />
+
+## More room for the work
+
+I collected emails from software companies that do this well, then we marked up one of our standard emails. The fixes all pointed the same way: give the content more of the screen. That meant a cleaner, bolder header; less side padding, so images run full bleed; bigger, centered buttons; and a fuller footer, which adds weight without making the email feel longer.
+
+<Figure src="/work/email-library/email-library-inspiration.webp" width={2429} height={2268} bg="#e1e1e1" alt="An inspiration board of emails from other software companies: a Webflow Conf countdown, an Okta welcome email, an IBM developer digest, a Miro sprint planning email, a Canvas event countdown and Claude Code release notes" caption="Inspiration from other software companies." />
+
+<Figure src="/work/email-library/email-library-audit-notes.webp" width={4424} height={2996} bg="#f1f2f4" alt="A standard Lucid email split into two halves, with green sticky notes beside it: cleaner bolder bigger header; less horizontal padding, wider full bleed content; bigger buttons, centered buttons; extended footer, more visual impact and no risk of email being too long since it comes at the end" caption="Review notes on a standard email." />
+
+In the library, that became hard numbers. Side padding is 30px on desktop and 15px on mobile. Images run edge to edge at four fixed ratios (17:5, 16:9, 4:3 and a section image), so there's no guessing at crops. Display type goes up to 96px.
+
+## Two toggles, no swaps
+
+Every component has a Dark mode toggle and a Mobile toggle, so nothing needs to be swapped out. You build an email once at 680px, then flip each block to Mobile and the frame shrinks to 340px. Dark mode works the same way. That's 51 component sets and 316 variants, but only two switches to learn.
+
+<Figure src="/work/email-library/email-library-light-dark-modes.webp" width={2919} height={1824} bg="#e1e1e1" alt="The same example email built four times from the library: desktop light, desktop dark, mobile light and mobile dark, each with a 17:5 hero image, title, button and two-column image and copy blocks" caption="One email, four ways: desktop and mobile, light and dark." />
+
+## Fewer, tighter pieces
+
+I kept the system small on purpose. Type is one family, Inter, in six roles. All color comes from Lucid's global brand styles, with no local color variables. Dark mode uses a dark cool gray rather than black, so it still feels like the product.
+
+<Figure src="/work/email-library/email-library-components.webp" width={2400} height={1500} alt="A Figma-style canvas: on the left, an Assets panel for the Lucid email library with thumbnails of Header-Lucid, Display Header, CG100-Button-Icon, Paragraph, Image and Footer-Lucid; on the right, the re-engagement email with each section outlined in purple and tagged with the component it comes from" caption="One email, seven component instances, all from the library." />
+
+<Figure src="/work/email-library/email-library-text.webp" width={2760} height={2771} bg="#e1e1e1" alt="The text components: section headings, body copy, captions, button labels, meta text and display titles, each in light and dark mode at desktop and mobile sizes" caption="Text: six roles, each with desktop and mobile sizes." />
+
+Buttons come in five types (primary, accent, light, bar and icon), each with a hover state.
+
+<Figure src="/work/email-library/email-library-buttons.webp" width={3185} height={1287} bg="#e1e1e1" alt="The button and link components: dark, blue and light buttons with and without an arrow icon, in default and hover states, plus text links" caption="Buttons and links, with their hover states." />
+
+Headers and footers swap between Lucid and airfocus, so one library covers both brands.
+
+<Figure src="/work/email-library/email-library-headers.webp" width={2560} height={2344} bg="#e1e1e1" alt="Header and footer components: a Lucid header, an airfocus header, a newsletter header with a month and year line, and dark Lucid and airfocus footers with the address and email preferences link, at desktop and mobile widths" caption="Headers and footers for Lucid and airfocus." />
+
+Cards do most of the work in the middle of an email. Only three kinds get a shadow, and the rest stay flat.
+
+<Figure src="/work/email-library/email-library-cards.webp" width={2590} height={2048} bg="#e1e1e1" alt="The card components in light and dark versions: long cards, short cards, large and two-up newsletter cards, stat cards with big numbers, icon and copy cards, feature tiles and template cards" caption="The card sets." />
+
+## Written for people and agents
+
+The rules live inside the file in plain language: sizes, the type scale, where color comes from, hover states and how to build an email step by step. They're written so a designer, or an AI agent reading the file, can build from them.
+
+<Figure src="/work/email-library/email-library-agent.webp" width={2400} height={1500} alt="Concept mockup on Lucid blue: a Figma window with the AI keynote invitation selected, its layers panel listing library components, Dark mode and Mobile toggles, and a Claude panel where a request to draft the invitation from the email library is answered with the components it used" caption="Concept: Claude, through Figma MCP, assembling a standard email from the library." />
+
+<Figure src="/work/email-library/email-library-system-overview.webp" width={3440} height={2923} bg="#e1e1e1" alt="The Email system overview page from the Figma file, in two columns: dimensions, type, color, buttons, links, cards and layout blocks, how to build an email, and a list of the 51 component sets" caption="The system overview, written into the Figma file." />
+
+That's why I built it this way. The library is still rolling out. The next step is a Figma agent or Claude, through MCP, assembling standard emails from it, so they get made faster.
+
+## Before and after
+
+To test the library, I rebuilt live Lucid emails from it, keeping the copy and swapping in the new components. Headlines got bigger, images went full bleed, buttons got bigger and more consistent, and every email now ends on the same dark footer.
+
+<Figure src="/work/email-library/email-library-before-after-reengagement.webp" width={2400} height={1500} alt="Before and after of a Don't leave your ideas in limbo re-engagement email: on the left, a small headline, a bright blue button and a blue illustration band; on the right, a large headline, a dark button, the illustration on white and a dark footer" caption="Re-engagement email, before and after." />
+
+<Figure src="/work/email-library/email-library-before-after-training.webp" width={2400} height={1500} alt="Before and after of a Become a Lucidchart pro training email: on the left, an orange-tinted header and small Register buttons; on the right, a white header with a large headline, bigger Register buttons and an orange Explore in-product resources banner" caption="Training email, before and after." />
+
+<Figure src="/work/email-library/email-library-before-after-welcome.webp" width={2400} height={1500} alt="Before and after of a Welcome aboard email: on the left, a Lucidchart header and an orange Getting started video thumbnail; on the right, a large Welcome aboard headline, a dark Watch now button, a video of a presenter and gray tip cards" caption="Welcome email, before and after." />
+
+<Figure src="/work/email-library/email-library-before-after-newsletter.webp" width={2400} height={1500} alt="Before and after of the monthly product newsletter: on the left, a busy layout with mixed light blue sections; on the right, a dark blue header with a product screenshot, blue section bars and connector buttons" caption="The monthly newsletter, before and after." />
+
+## Built from the library
+
+The same components cover the whole range, from a welcome email to account confirmations.
+
+<Figure src="/work/email-library/email-library-laptop.webp" width={2400} height={1500} alt="A laptop showing an inbox with the new Lucid re-engagement email open beside a list of Lucid emails, with a phone in front showing the same email" caption="The re-engagement email in the inbox, on desktop and phone." />
+
+<Figure src="/work/email-library/email-library-phones.webp" width={2400} height={1500} alt="Three phones on a Lucid blue gradient showing the new activity recap, re-engagement and AI keynote invitation emails in a mail app" caption="Three emails, one library." />
+
+<Figure src="/work/email-library/email-library-lifecycle-emails.webp" width={2400} height={1500} alt="Four lifecycle emails: Welcome aboard with a video, Become a Lucidchart pro with three training courses, We've got a template for that, and a Now that's impressive six-month activity recap with stat cards" caption="Onboarding, training, templates and an activity recap." />
+
+<Figure src="/work/email-library/email-library-event-and-account-emails.webp" width={2400} height={1500} alt="Four more emails: a Powering work with AI keynote invitation for Lately @ Lucid, an AI tools workshop invitation, a Don't leave your ideas in limbo re-engagement email and a Verify your email code" caption="Event invitations, re-engagement and account email." />
+
+<Figure src="/work/email-library/email-library-newsletter.webp" width={2260} height={1530} alt="The November 2026 Lucid product newsletter cut into three columns: a dark header with a product screenshot, MCP connector buttons for Claude, ChatGPT and GitHub, new capability cards, template cards and four featured webinars above the footer" caption="The November 2026 newsletter, read left to right." />

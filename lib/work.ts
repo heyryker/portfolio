@@ -19,6 +19,7 @@ export const CASE_STUDIES = [
   { slug: "tron", label: "BRAND GUIDES", name: "TRON DAO", area: "Brand development" },
   { slug: "lucid-suite", label: "PRODUCT VIDEO", name: "Lucid Suite", area: "Motion art direction" },
   { slug: "tru-fru", label: "PR PACKAGING", name: "Trü Frü", area: "Packaging design" },
+  { slug: "email-library", label: "EMAIL SYSTEM", name: "Lucid email library", area: "Design systems" },
   { slug: "lately-at-lucid", label: "PRODUCT LAUNCH", name: "Lately @ Lucid", area: "Launch campaign" },
   { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
   { slug: "ai-transformation", label: "BRAND FILM", name: "Lucid AI film", area: "Art direction" },
@@ -54,6 +55,12 @@ export type CaseStudyMeta = {
    * Prefer words a recruiter would search ("Brand guidelines", "Web3").
    */
   tags?: string[];
+  /**
+   * Leave the hero out of the project screen's slide strip, so the first
+   * image or video in the MDX leads. The hero still feeds the landing card,
+   * share image and JSON-LD.
+   */
+  hideHeroSlide?: boolean;
   /** Full-bleed hero. Leave `src` out to show a marked placeholder. */
   hero?: {
     kind?: "image" | "video";
