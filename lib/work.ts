@@ -20,6 +20,7 @@ export const CASE_STUDIES = [
   { slug: "lucid-suite", label: "PRODUCT VIDEO", name: "Lucid Suite", area: "Motion art direction" },
   { slug: "tru-fru", label: "PR PACKAGING", name: "Trü Frü", area: "Packaging design" },
   { slug: "lately-at-lucid", label: "PRODUCT LAUNCH", name: "Lately @ Lucid", area: "Launch campaign" },
+  { slug: "email-library", label: "EMAIL SYSTEM", name: "Lucid email library", area: "Design systems" },
   { slug: "tron-partner-ads", label: "PARTNER ADS", name: "TRON DAO", area: "Motion art direction" },
   { slug: "ai-transformation", label: "BRAND FILM", name: "Lucid AI film", area: "Art direction" },
 ] as const;
