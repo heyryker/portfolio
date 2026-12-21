@@ -55,6 +55,12 @@ export type CaseStudyMeta = {
    * Prefer words a recruiter would search ("Brand guidelines", "Web3").
    */
   tags?: string[];
+  /**
+   * Leave the hero out of the project screen's slide strip, so the first
+   * image or video in the MDX leads. The hero still feeds the landing card,
+   * share image and JSON-LD.
+   */
+  hideHeroSlide?: boolean;
   /** Full-bleed hero. Leave `src` out to show a marked placeholder. */
   hero?: {
     kind?: "image" | "video";

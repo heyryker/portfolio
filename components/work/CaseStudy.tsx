@@ -39,7 +39,7 @@ export async function CaseStudy({ slug }: { slug: CaseStudySlug }) {
       title={meta.title}
       slides={
         <>
-          {hero && (
+          {hero && !meta.hideHeroSlide && (
             <ImageSlide
               src={hero.kind === "video" ? hero.poster : hero.src}
               alt={hero.alt}
