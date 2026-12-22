@@ -1,54 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useOn, useSection } from "./Site";
 
 export const src = (f: string) => `/cko/${f}`;
 
 /* eslint-disable @next/next/no-img-element -- static assets in a fixed-size presentation; next/image adds nothing here */
-
-/** The bubble-letter mark, inflating like a balloon when its beat arrives. */
-export function Inflate({
-  at = 0,
-  d = 0,
-  file = "logo-cko.svg",
-  alt,
-  style,
-  className = "",
-}: {
-  at?: number;
-  d?: number;
-  file?: string;
-  alt: string;
-  style?: CSSProperties;
-  className?: string;
-}) {
-  const on = useOn(at);
-  return (
-    <div className={`ck-inflate ${className}`} data-on={on ? "" : undefined} style={{ ...style, animationDelay: `${d}s` }}>
-      <img src={src(file)} alt={alt} draggable={false} style={{ animationDelay: `${d}s` }} />
-    </div>
-  );
-}
-
-/** Tertiary mark: the CKO inflates, then a blue scribble loops around it. */
-export function Tertiary({ at = 0, d = 0, style }: { at?: number; d?: number; style?: CSSProperties }) {
-  const on = useOn(at);
-  return (
-    <div className="ck-tertiary" data-on={on ? "" : undefined} style={style}>
-      <svg viewBox="0 0 458 252" aria-hidden className="ck-scribble">
-        <path
-          pathLength={1}
-          style={{ animationDelay: `${d + 1.15}s` }}
-          d="M108 246 C60 240 14 214 12 168 C9 104 92 46 196 22 C292 0 404 -2 438 38 C470 76 440 150 368 192 C300 232 196 246 128 238 C96 234 70 222 56 206"
-        />
-      </svg>
-      <div className="ck-inflate" data-on={on ? "" : undefined} style={{ position: "absolute", inset: "9% 6%" }}>
-        <img src={src("logo-cko.svg")} alt="Tertiary mark: CKO with a hand-drawn blue circle" style={{ animationDelay: `${d}s` }} />
-      </div>
-    </div>
-  );
-}
 
 /** Cross-fades through images while its section is on screen. */
 export function Cycle({
@@ -85,34 +42,6 @@ export function Cycle({
         />
       ))}
     </div>
-  );
-}
-
-export function Laptop({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return (
-    <div className="ck-laptop" style={style}>
-      <div className="ck-laptop-lid">
-        <div className="ck-laptop-screen">{children}</div>
-      </div>
-      <div className="ck-laptop-base" />
-    </div>
-  );
-}
-
-export function Phone({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return (
-    <div className="ck-phone" style={style}>
-      <div className="ck-phone-screen">{children}</div>
-      <div className="ck-phone-island" />
-    </div>
-  );
-}
-
-export function Stamp({ kind = "cut", children }: { kind?: "cut" | "picked"; children: ReactNode }) {
-  return (
-    <span className="ck-stamp" data-kind={kind}>
-      {children}
-    </span>
   );
 }
 
@@ -241,7 +170,7 @@ export function Book({ pages }: { pages: number }) {
 
   useEffect(() => {
     if (!active || !auto) return;
-    const id = setInterval(() => setTurned((t) => (t >= leaves ? 0 : t + 1)), 1900);
+    const id = setInterval(() => setTurned((t) => (t >= leaves ? 0 : t + 1)), 2500);
     return () => clearInterval(id);
   }, [active, auto, leaves]);
 
