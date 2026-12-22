@@ -1,6 +1,6 @@
 "use client";
 
-import { R, Site, Todo, useOn, type SectionDef } from "./Site";
+import { R, Site, useOn, type SectionDef } from "./Site";
 import { Book, ColorScale, Cycle, src } from "./pieces";
 import { Letters, PenDraw } from "./marks";
 import { Collage, Crayons, HeadYears, HypeVideo, IMac, Pitch, StickerStorm } from "./mockups";
@@ -172,7 +172,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>One line each. This is the map for the rest of the talk.</p>
-        <Todo>confirm title, years at Lucid, and who else was on the team</Todo>
       </>
     ),
     content: (
@@ -225,7 +224,6 @@ const sections: SectionDef[] = [
       <>
         <p>One board per press. Give each one its moment: the idea, the feeling, the tagline.</p>
         <p>Last press: the four side by side, and the one they picked. The C-suite loved the energy of concept 3: put our past successes front and center to show momentum.</p>
-        <Todo>why concepts 1, 2 and 4 lost</Todo>
       </>
     ),
     content: <Pitch />,
@@ -263,13 +261,12 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>The first logo round: glass and chrome type.</p>
-        <Todo>why the glass and type-only marks were cut, in your words</Todo>
       </>
     ),
     content: (
       <Bleed f="early-glass-cko26.webp" alt="Early logo round: CKO '26 in glossy glass type" eyebrow="Round one" title="Glass type.">
         <R at={1} a="up" as="p" className="ck-lede">
-          Cut. <Todo>one line on why</Todo>
+          Cut.
         </R>
       </Bleed>
     ),
@@ -290,7 +287,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>The written direction said “Strong past, stronger future”. It shipped as “Strong past, strong future”.</p>
-        <Todo>why “stronger” became “strong”</Todo>
       </>
     ),
     content: (
@@ -299,9 +295,6 @@ const sections: SectionDef[] = [
           The rally cry
         </R>
         <Stronger />
-        <R at={1} a="fade" d={0.6} as="p" className="ck-lede">
-          <Todo>why it changed</Todo>
-        </R>
       </div>
     ),
   },
@@ -347,7 +340,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>Bubble letters: loud, friendly and a little weird, which is what concept 3 asked for.</p>
-        <Todo>did you draw these by hand first? sketches would be great here</Todo>
       </>
     ),
     content: (
@@ -428,7 +420,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>I explored a cast of characters to carry the “quirky” part of concept 3: a mascot, big expressive hands, tube men for the countdown.</p>
-        <Todo>why the characters were too wild, in your words</Todo>
       </>
     ),
     content: (
@@ -504,7 +495,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>The fix was to stop adding characters and let the lettering carry the personality. The bubble alphabet spells our values.</p>
-        <Todo>confirm these four are Lucid’s values</Todo>
       </>
     ),
     content: (
@@ -576,7 +566,6 @@ const sections: SectionDef[] = [
       <>
         <p>Remote teams watched on Streamyard, so the system had title screens in blue and charcoal, plus a set of slide templates for every presenter.</p>
         <p>The slides are shown empty: I took the content out because it’s sensitive.</p>
-        <Todo>confirm the remote split and what ran on Streamyard</Todo>
       </>
     ),
     content: (
@@ -605,8 +594,7 @@ const sections: SectionDef[] = [
     minutes: 2,
     notes: (
       <>
-        <p>I art directed the exec hype video: a storyteller reads Lucid’s history like a bedtime story. It plays from the top when this section opens. M turns the sound on and off.</p>
-        <Todo>who is the storyteller, and who shot it?</Todo>
+        <p>I art directed the exec hype video: a storyteller reads Lucid’s history like a bedtime story. It plays from the top when this section opens. M turns the sound on and off. P, or a click on the video, pauses it.</p>
       </>
     ),
     content: (
@@ -680,7 +668,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>The activity book, which came with six crayons in the CKO colors. It turns on its own; click a page or use left and right to turn it yourself.</p>
-        <Todo>who was it for, and how was it handed out?</Todo>
       </>
     ),
     content: (
@@ -702,7 +689,6 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>The last press clears the words and leaves the room. From here I talk through what worked and what I’d change.</p>
-        <Todo>where was it, and how many people were there?</Todo>
       </>
     ),
     content: <Bleed f="event-stage-wide.webp" alt="The kick-off room: a full audience facing the stage" eyebrow="Kick-off day" title="One room, one story." hideAt={1} />,
