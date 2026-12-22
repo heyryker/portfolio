@@ -76,12 +76,30 @@ export function Letters({
  * The mark being drawn with Lucid's pen tool: outlines trace in like a
  * marker, then the fills come in.
  */
-export function PenDraw({ at = 0, d = 0.3 }: { at?: number; d?: number }) {
+export function PenDraw({
+  at = 0,
+  d = 0.3,
+  bare = false,
+  fill,
+  line,
+}: {
+  at?: number;
+  d?: number;
+  /** Lift the mark off the canvas: the canvas fades away and the letters settle as the logo. */
+  bare?: boolean;
+  fill?: string;
+  line?: string;
+}) {
   const on = useOn(at);
   const { art, fix } = useArt("lockup");
   const stroke = (s: string) => fix(s).replaceAll("<path ", '<path pathLength="1" ');
   return (
-    <div className="ck-pen" data-on={on ? "" : undefined}>
+    <div
+      className="ck-pen"
+      data-on={on ? "" : undefined}
+      data-bare={bare ? "" : undefined}
+      style={{ ...(fill ? { ["--pen-f" as string]: fill } : {}), ...(line ? { ["--pen-s" as string]: line } : {}) }}
+    >
       <svg viewBox="0 100 650 410" fill="none" className="ck-pen-art" role="img" aria-label="The CKO letters being drawn with a marker-like pen" overflow="visible">
         {["o", "k", "c"].map((p) => (
           <g
