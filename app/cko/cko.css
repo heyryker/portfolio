@@ -824,3 +824,30 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 .ck-type-sample { font-size: clamp(18px, 1.7vw, 34px); line-height: 1.25; margin: 1.6vh 0 0; color: var(--ink); max-width: 30ch; overflow-wrap: anywhere; }
 .ck-type-sample.ck-type-wide { line-height: 1.05; }
 @media (max-width: 800px) { .ck-type { grid-template-columns: 1fr; gap: 4vh; } }
+
+/* ---------------- The feeling (exec brainstorm stickies) ---------------- */
+
+.ck-feel {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4vw;
+  width: min(90vw, 1500px); margin-top: 5vh;
+}
+.ck-sticky-wrap { transition-property: opacity, transform, filter; }
+.ck-sticky {
+  --s: min(11.4vw, 20vh);
+  width: var(--s); height: var(--s); padding: calc(var(--s) * 0.09);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: calc(var(--s) * 0.1); line-height: 1.22; font-weight: 500; letter-spacing: -0.01em;
+  color: #1d1d1f; box-shadow: 0 6px 14px rgb(0 0 0 / 0.12);
+  text-wrap: balance;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+.ck-sticky-key .ck-sticky { font-size: calc(var(--s) * 0.078); }
+.ck-sticky-red { background: #ef7b72; }
+.ck-sticky-yel { background: #f6e16a; }
+.ck-sticky-ind { background: #6060f0; color: #fff; }
+.ck-sticky-lav { background: #9b90f2; }
+.ck-sticky-pur { background: #d08cf2; }
+.ck-feel[data-lit] .ck-sticky { opacity: 0.22; filter: saturate(0.4); }
+.ck-feel[data-lit] .ck-sticky-key .ck-sticky { opacity: 1; filter: none; transform: scale(1.45); box-shadow: 0 24px 50px rgb(0 0 0 / 0.2); }
+.ck-sticky-key { position: relative; z-index: 2; }
+@media (max-width: 800px) { .ck-sticky { --s: 27vw; } }
