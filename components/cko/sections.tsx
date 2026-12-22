@@ -3,7 +3,7 @@
 import { R, Site, Todo, useOn, type SectionDef } from "./Site";
 import { Book, ColorScale, Cycle, src } from "./pieces";
 import { Letters, PenDraw } from "./marks";
-import { Collage, HeadYears, IMac, Pitch, Shirt, StickerStorm } from "./mockups";
+import { Collage, Crayons, HeadYears, HypeVideo, IMac, Pitch, Shirt, StickerStorm } from "./mockups";
 
 /* eslint-disable @next/next/no-img-element -- see pieces.tsx */
 
@@ -112,6 +112,8 @@ function ShirtSection() {
   );
 }
 
+const SCREENS = ["screen-blue.webp", "screen-charcoal.webp", ...Array.from({ length: 12 }, (_, i) => `slide-${String(i + 1).padStart(2, "0")}.webp`)];
+
 const sections: SectionDef[] = [
   {
     id: "hello",
@@ -156,10 +158,10 @@ const sections: SectionDef[] = [
         </R>
         <Lines
           lines={[
-            "I pitched four themes to the C-suite.",
-            "I designed the identity.",
-            "I art directed the hype video.",
-            "I built a toolkit so every team could use it.",
+            "Pitched four themes to the C-suite.",
+            "Designed the identity.",
+            "Art directed the hype video.",
+            "Built a toolkit every team could use.",
           ]}
         />
       </div>
@@ -193,7 +195,7 @@ const sections: SectionDef[] = [
   {
     id: "pitch",
     label: "The pitch",
-    steps: 5,
+    steps: 4,
     minutes: 6,
     notes: (
       <>
@@ -409,7 +411,8 @@ const sections: SectionDef[] = [
             { f: "sketch-head.svg", alt: "Pink character head in a blue cap", x: 52, y: 4, w: 14, r: -3 },
             { f: "sketch-poster.webp", alt: "Collaboration in a pinch poster with a pink hand", x: 70, y: 0, w: 14, r: 3 },
             { f: "sketch-tubemen.svg", alt: "Blue, orange and pink tube men dancing", x: 20, y: 50, w: 36, r: 0 },
-            { f: "sketch-hand-pink.svg", alt: "Pink hand pinching a blue card", x: 60, y: 44, w: 16, r: -5 },
+            { f: "sketch-hand-pink.svg", alt: "Pink hand pinching a blue card", x: 58, y: 46, w: 15, r: -5 },
+            { f: "sketch-hand-orange2.webp", alt: "Orange hand pressing a mouse button", x: 78, y: 40, w: 17, r: 4 },
           ]}
         />
       </>
@@ -423,15 +426,25 @@ const sections: SectionDef[] = [
     content: (
       <>
         <Head eyebrow="Illustration" title="A single-line, stacked style." lede="This is the one that made it into the activity book." />
-        <div className="ck-linestyle">
+        <div className="ck-lines">
           {[
-            ["sketch-line-whiteboard.svg", "Line illustration: three coworkers at a laptop by a whiteboard"],
-            ["sketch-line-meeting.svg", "Line illustration: a team meeting around a table"],
-            ["sketch-line-standing.svg", "Line illustration: a man presenting"],
-          ].map(([f, alt], i) => (
-            <R key={f} a="up" d={0.4 + i * 0.35}>
-              <Img f={f} alt={alt} />
-            </R>
+            [
+              ["line-team.webp", "Line illustration: three coworkers around a laptop in a stacked office scene"],
+              ["line-plants.webp", "Line illustration: a desk monitor overgrown with flowers and plants"],
+            ],
+            [
+              ["line-home.webp", "Line illustration: a home office desk and chair"],
+              ["line-office.webp", "Line illustration: an office corner with a monitor and a process board"],
+              ["line-garden.webp", "Line illustration: a sheep in a garden in front of a bus"],
+            ],
+          ].map((row, r) => (
+            <div key={r} className="ck-lines-row">
+              {row.map(([f, alt], i) => (
+                <R key={f} a="up" d={0.35 + (r * 2 + i) * 0.3}>
+                  <Img f={f} alt={alt} />
+                </R>
+              ))}
+            </div>
           ))}
         </div>
       </>
@@ -482,8 +495,8 @@ const sections: SectionDef[] = [
     label: "On stage",
     dark: true,
     minutes: 1.5,
-    notes: <p>And how it looks built: the backdrop wrapped around the stage.</p>,
-    content: <Bleed f="booth.webp" alt="Mock-up of the backdrop built as a lit stage set with chairs and a screen" eyebrow="In the room" title="Built out." />,
+    notes: <p>This is the mock-up I used to get the backdrop approved: the wall wrapped around the stage, so leadership could picture the room before anything was printed.</p>,
+    content: <Bleed f="booth.webp" alt="Mock-up of the backdrop built as a lit stage set with chairs and a screen" eyebrow="For approval" title="Pictured in the room." />,
   },
   {
     id: "posters",
@@ -499,16 +512,17 @@ const sections: SectionDef[] = [
     minutes: 2,
     notes: (
       <>
-        <p>Remote teams watched on Streamyard, so the system had title screens in blue and charcoal.</p>
+        <p>Remote teams watched on Streamyard, so the system had title screens in blue and charcoal, plus a set of slide templates for every presenter.</p>
+        <p>The slides are shown empty: I took the content out because it’s sensitive.</p>
         <Todo>confirm the remote split and what ran on Streamyard</Todo>
       </>
     ),
     content: (
       <>
-        <Head eyebrow="Livestream" title="For everyone watching remotely." />
+        <Head eyebrow="Livestream and slides" title="For everyone watching remotely." />
         <R a="up" d={0.2} className="ck-imac-stage">
           <IMac>
-            <Cycle files={["screen-blue.webp", "screen-charcoal.webp"]} alt={["Blue stream title screen", "Charcoal stream title screen"]} every={3000} />
+            <Cycle files={SCREENS} alt={SCREENS.map((f, i) => (i < 2 ? "CKO stream title screen" : `CKO slide template ${i - 1}, content removed`))} every={2200} />
           </IMac>
         </R>
       </>
@@ -521,20 +535,13 @@ const sections: SectionDef[] = [
     minutes: 2,
     notes: (
       <>
-        <p>I art directed the exec hype video: a storyteller reads Lucid’s history like a bedtime story.</p>
-        <Todo>who is the storyteller, who shot it, and can we embed the final video?</Todo>
+        <p>I art directed the exec hype video: a storyteller reads Lucid’s history like a bedtime story. It plays from the top when this section opens. M turns the sound on and off.</p>
+        <Todo>who is the storyteller, and who shot it?</Todo>
       </>
     ),
     content: (
       <div className="ck-bleed">
-        <div className="ck-bleed-img">
-          <Cycle
-            kenburns
-            every={3600}
-            files={["video-still-closeup.webp", "video-still-reading.webp", "video-still-wide.webp", "video-title-card.webp"]}
-            alt={["Close-up of the storyteller mid-sentence", "Storyteller reading from a book", "Storyteller in the lounge set", "Strong past, CKO, strong future title card"]}
-          />
-        </div>
+        <HypeVideo />
         <div className="ck-bleed-cap" data-dark>
           <R a="up" className="ck-eyebrow">
             Art direction
@@ -580,7 +587,7 @@ const sections: SectionDef[] = [
     minutes: 3,
     notes: (
       <>
-        <p>The activity book. It turns on its own; click a page or use left and right to turn it yourself.</p>
+        <p>The activity book, which came with six crayons in the CKO colors. It turns on its own; click a page or use left and right to turn it yourself.</p>
         <Todo>who was it for, and how was it handed out?</Todo>
       </>
     ),
@@ -590,6 +597,7 @@ const sections: SectionDef[] = [
         <R a="up" d={0.2} className="ck-book-stage">
           <Book pages={24} />
         </R>
+        <Crayons d={1.4} />
       </>
     ),
   },
@@ -600,51 +608,6 @@ const sections: SectionDef[] = [
     minutes: 1.5,
     notes: <Todo>where was it, and how many people were there?</Todo>,
     content: <Bleed f="event-stage-wide.webp" alt="The kick-off room: a full audience facing the stage" eyebrow="Kick-off day" title="One room, one story." />,
-  },
-  {
-    id: "learned",
-    label: "What I learned",
-    steps: 1,
-    minutes: 3,
-    notes: <Todo>Ryker is writing this part</Todo>,
-    content: (
-      <div className="ck-center">
-        <R a="fade" className="ck-eyebrow">
-          Looking back
-        </R>
-        <div className="ck-two">
-          <R a="up" d={0.1}>
-            <h3 className="ck-big-word">Keep</h3>
-            <p className="ck-lede">
-              <Todo>lesson to keep</Todo>
-            </p>
-          </R>
-          <R at={1} a="up">
-            <h3 className="ck-big-word">Change</h3>
-            <p className="ck-lede">
-              <Todo>lesson to change</Todo>
-            </p>
-          </R>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "thanks",
-    label: "Thank you",
-    minutes: 5,
-    notes: <p>Questions.</p>,
-    content: (
-      <div className="ck-hero">
-        <Letters alt="CKO mark" className="ck-hero-logo" d={0.15} />
-        <R a="up" d={1.1} as="h2" className="ck-display ck-hero-line">
-          Thank you.
-        </R>
-        <R a="fade" d={1.5} as="p" className="ck-hero-by">
-          Questions?
-        </R>
-      </div>
-    ),
   },
 ];
 
