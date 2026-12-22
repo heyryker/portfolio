@@ -175,6 +175,7 @@ function Year({ y, state }: { y: string; state: "on" | "gone" | "off" }) {
       aria-label={state === "on" ? `${y} in bubble letters` : undefined}
       aria-hidden={state === "on" ? undefined : true}
       overflow="visible"
+      fill="none"
     >
       {paint.map((p) => (
         <g key={p.i} className="ck-hy-d" style={{ animationDelay: `${0.4 + p.i * 0.13}s` }} dangerouslySetInnerHTML={{ __html: p.html }} />
@@ -233,7 +234,6 @@ export function Crayons({ d = 1.2 }: { d?: number }) {
   const { active } = useSection();
   const [pen, setPen] = useState(-1);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const last = useRef<{ x: number; y: number } | null>(null);
 
   // Size the canvas to the slide and clear it whenever the slide is left.
   useEffect(() => {
@@ -263,31 +263,49 @@ export function Crayons({ d = 1.2 }: { d?: number }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [pen]);
 
+  // Each stroke remembers when it was last drawn; it holds for 3 seconds, then fades out.
+  const strokes = useRef<{ color: string; pts: { x: number; y: number }[]; t: number }[]>([]);
+  const raf = useRef(0);
+  const paint = (now: number) => {
+    const c = canvas.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    strokes.current = strokes.current.filter((st) => now - st.t < 4200);
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (const st of strokes.current) {
+      const age = now - st.t;
+      const fade = age < 3000 ? 1 : 1 - (age - 3000) / 1200;
+      ctx.strokeStyle = st.color;
+      // two slightly offset passes give it a waxy, crayon-ish edge
+      for (const [w, a, o] of [[9, 0.9, 0], [4, 0.5, 2.2]] as const) {
+        ctx.globalAlpha = a * fade;
+        ctx.lineWidth = w * dpr;
+        ctx.beginPath();
+        st.pts.forEach((pt, i) => (i ? ctx.lineTo(pt.x + o, pt.y - o) : ctx.moveTo(pt.x + o, pt.y - o)));
+        if (st.pts.length === 1) ctx.lineTo(st.pts[0].x + o + 0.1, st.pts[0].y - o);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    raf.current = strokes.current.length ? requestAnimationFrame(paint) : 0;
+  };
+  const kick = () => {
+    if (!raf.current) raf.current = requestAnimationFrame(paint);
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(() => {
+    if (!active) strokes.current = [];
+  }, [active]);
+
   const point = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr };
   };
-  const draw = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const ctx = e.currentTarget.getContext("2d");
-    const from = last.current;
-    if (!ctx || !from || pen < 0) return;
-    const to = point(e);
-    const dpr = window.devicePixelRatio || 1;
-    ctx.strokeStyle = CRAYONS[pen];
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    // two slightly offset passes give it a waxy, crayon-ish edge
-    for (const [w, a, o] of [[9, 0.9, 0], [4, 0.5, 2.2]] as const) {
-      ctx.globalAlpha = a;
-      ctx.lineWidth = w * dpr;
-      ctx.beginPath();
-      ctx.moveTo(from.x + o, from.y - o);
-      ctx.lineTo(to.x + o, to.y - o);
-      ctx.stroke();
-    }
-    last.current = to;
-  };
+  const drawing = useRef(false);
 
   return (
     <>
@@ -301,14 +319,19 @@ export function Crayons({ d = 1.2 }: { d?: number }) {
         onPointerDown={(e) => {
           if (pen < 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
-          last.current = point(e);
-          draw(e);
+          drawing.current = true;
+          strokes.current.push({ color: CRAYONS[pen], pts: [point(e)], t: performance.now() });
+          kick();
         }}
         onPointerMove={(e) => {
-          if (last.current) draw(e);
+          const st = strokes.current[strokes.current.length - 1];
+          if (!drawing.current || !st) return;
+          st.pts.push(point(e));
+          st.t = performance.now();
+          kick();
         }}
-        onPointerUp={() => (last.current = null)}
-        onPointerCancel={() => (last.current = null)}
+        onPointerUp={() => (drawing.current = false)}
+        onPointerCancel={() => (drawing.current = false)}
       />
       <div className="ck-crayons" data-on={on ? "" : undefined}>
         <div className="ck-crayon-row">

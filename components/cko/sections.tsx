@@ -68,9 +68,10 @@ function Stronger() {
 }
 
 /** Full-bleed photo with a caption in the lower left. */
-function Bleed({ f, alt, eyebrow, title, children }: { f: string; alt: string; eyebrow: string; title: string; children?: React.ReactNode }) {
+function Bleed({ f, alt, eyebrow, title, children, hideAt }: { f: string; alt: string; eyebrow: string; title: string; children?: React.ReactNode; hideAt?: number }) {
+  const hidden = useOn(hideAt ?? 99);
   return (
-    <div className="ck-bleed">
+    <div className="ck-bleed" data-bare={hideAt !== undefined && hidden ? "" : undefined}>
       <R a="blur" className="ck-bleed-img">
         <Img f={f} alt={alt} />
       </R>
@@ -696,9 +697,15 @@ const sections: SectionDef[] = [
     id: "day",
     label: "The day",
     dark: true,
+    steps: 1,
     minutes: 1.5,
-    notes: <Todo>where was it, and how many people were there?</Todo>,
-    content: <Bleed f="event-stage-wide.webp" alt="The kick-off room: a full audience facing the stage" eyebrow="Kick-off day" title="One room, one story." />,
+    notes: (
+      <>
+        <p>The last press clears the words and leaves the room. From here I talk through what worked and what I’d change.</p>
+        <Todo>where was it, and how many people were there?</Todo>
+      </>
+    ),
+    content: <Bleed f="event-stage-wide.webp" alt="The kick-off room: a full audience facing the stage" eyebrow="Kick-off day" title="One room, one story." hideAt={1} />,
   },
 ];
 

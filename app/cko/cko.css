@@ -779,3 +779,7 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
   .ck-cut { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .ck-cut-text { padding: 10vh 6vw 2vh; }
 }
+
+/* The closing photo: the last press clears the caption (and its scrim). */
+.ck-bleed-cap { transition: opacity 0.9s ease; }
+.ck-bleed[data-bare] .ck-bleed-cap { opacity: 0; }
