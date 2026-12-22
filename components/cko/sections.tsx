@@ -136,6 +136,88 @@ function ShirtSection() {
   );
 }
 
+// The exec brainstorm board, "We want employees to feel...". Recreated as
+// type from Ryker's screenshot, with the authors' names left off.
+const FEEL: { t: string; c: string; key?: boolean }[] = [
+  { t: "Clarity on what we are trying to accomplish and their part in it", c: "red" },
+  { t: "Confident understanding of the company’s focus areas and strategy", c: "lav" },
+  { t: "Confident in the future", c: "ind" },
+  { t: "Optimism, but grounded in reality", c: "yel" },
+  { t: "Inspired, excited and energized about the market opportunity", c: "ind" },
+  { t: "Inspired by Lucid’s trajectory and market opportunity", c: "lav" },
+  { t: "Energized by Lucid’s momentum, market leadership and bold growth trajectory", c: "ind" },
+  { t: "Connected to one another", c: "lav" },
+  { t: "Proud of the progress and wins across the team", c: "lav" },
+  { t: "I think this year it will be important for it to feel like we are building on the past year, not shifting to something new", c: "yel", key: true },
+  { t: "Urgency and ownership. This is our business.", c: "pur" },
+  { t: "Progress, momentum, optimism", c: "red" },
+  { t: "Ability and responsibility to go execute and drive success", c: "red" },
+];
+const TILT = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5, -1, 0, 2, -1.5, 1];
+
+function FeelBoard() {
+  const lit = useOn(1);
+  return (
+    <div className="ck-center">
+      <R a="up" className="ck-eyebrow">
+        Where it started
+      </R>
+      <R a="up" d={0.08} as="h2" className="ck-title">
+        We want employees to feel…
+      </R>
+      <div className="ck-feel" data-lit={lit ? "" : undefined}>
+        {FEEL.map((n, i) => (
+          <R key={i} a="pop" d={0.35 + i * 0.12} className={`ck-sticky-wrap${n.key ? " ck-sticky-key" : ""}`}>
+            <div className={`ck-sticky ck-sticky-${n.c}`} style={{ rotate: `${TILT[i]}deg` }}>
+              {n.t}
+            </div>
+          </R>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Past kick-off themes, from Ryker's board screenshot (RevX lockups left out).
+const THEMES: { y: string; t: string; bg: string }[] = [
+  { y: "2019", t: "Stronger together", bg: "#ffffff" },
+  { y: "2022", t: "Go all in", bg: "#ffffff" },
+  { y: "2023", t: "Our time", bg: "#2b2c30" },
+  { y: "2024", t: "We are Lucid", bg: "#2b2c30" },
+  { y: "2025", t: "Further faster", bg: "#2b2c30" },
+];
+
+function PastThemes() {
+  const shown = useOn(1);
+  return (
+    <div className="ck-center">
+      <R a="up" className="ck-eyebrow">
+        Past kick-offs
+      </R>
+      <R a="up" d={0.08} as="h2" className="ck-title">
+        Every year gets a theme.
+      </R>
+      <div className="ck-themes">
+        {THEMES.map((th, i) => (
+          <R key={th.y} a="up" d={0.3 + i * 0.18} className="ck-theme">
+            <div className="ck-theme-year">{th.y}</div>
+            <div className="ck-theme-card" style={{ background: th.bg }} data-bleed={th.bg !== "#ffffff" ? "" : undefined}>
+              <Img f={`theme-${th.y}.webp`} alt={`${th.y} kick-off theme: ${th.t}`} />
+            </div>
+          </R>
+        ))}
+        <R a="up" d={0.3 + THEMES.length * 0.18} className="ck-theme">
+          <div className="ck-theme-year">2026</div>
+          <div className="ck-theme-card ck-theme-next" data-shown={shown ? "" : undefined}>
+            <span className="ck-theme-q" aria-hidden={shown}>?</span>
+            <Letters logo="lockup" alt="CKO lockup: Strong past, strong future" className="ck-theme-cko" at={1} d={0.1} gap={0.1} />
+          </div>
+        </R>
+      </div>
+    </div>
+  );
+}
+
 const SCREENS = ["screen-blue.webp", "screen-charcoal.webp", ...Array.from({ length: 12 }, (_, i) => `slide-${String(i + 1).padStart(2, "0")}.webp`)];
 
 const sections: SectionDef[] = [
@@ -214,6 +296,32 @@ const sections: SectionDef[] = [
         </div>
       </div>
     ),
+  },
+  {
+    id: "feel",
+    label: "The feeling",
+    steps: 1,
+    minutes: 2,
+    notes: (
+      <>
+        <p>Before any design, the execs brainstormed on a Lucid board how they wanted employees to feel. Clarity, confidence, momentum, pride, connection.</p>
+        <p>Next press pulls out one note: building on the past year, not shifting to something new. It lines up with what the C-suite picked later: past successes front and center, to show momentum.</p>
+      </>
+    ),
+    content: <FeelBoard />,
+  },
+  {
+    id: "themes",
+    label: "Past themes",
+    steps: 1,
+    minutes: 1.5,
+    notes: (
+      <>
+        <p>Every kick-off gets a theme: Stronger together, Go all in, Our time, We are Lucid, Further faster.</p>
+        <p>Next press fills in 2026: Strong past, strong future.</p>
+      </>
+    ),
+    content: <PastThemes />,
   },
   {
     id: "pitch",
