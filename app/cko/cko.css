@@ -1,0 +1,430 @@
+/*
+ * /cko interview deck. Scoped under .cko-root so none of it leaks into the
+ * rest of the site. Colors are the CKO FY27 palette from the Figma file.
+ */
+
+.cko-root {
+  --charcoal: #292d34;
+  --ink: #1b1e23;
+  --blue: #2a87f8;
+  --blue-deep: #1172e2;
+  --lightblue: #b8d7fe;
+  --pink: #ff86e1;
+  --pink-light: #ffc4ef;
+  --orange: #fc9533;
+  --orange-light: #ffc977;
+  --green: #56c562;
+  --green-light: #91e994;
+  --cream: #fff6e3;
+  --gray: #8a8f98;
+  --wide: var(--font-archivo), "Arial Black", sans-serif;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #111;
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cko-root[data-theme="white"] { background: #f3f3f1; }
+.cko-root[data-theme="charcoal"] { background: #1d2025; }
+.cko-root[data-theme="blue"] { background: #1f6fd0; }
+.cko-root[data-theme="pink"] { background: #e86fcb; }
+.cko-root[data-theme="orange"] { background: #e3852b; }
+.cko-root[data-theme="green"] { background: #48ad53; }
+.cko-root[data-theme="cream"] { background: #efe6d2; }
+.cko-root[data-theme="lightblue"] { background: #a3c6f0; }
+
+.cko-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center;
+  transition: opacity 0.4s;
+}
+
+/* ---------------- Slides and slide transitions ---------------- */
+
+.cko-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  transition:
+    transform 0.9s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.6s ease,
+    clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.cko-slide[data-state="future"] {
+  transform: translateY(14%);
+  opacity: 0;
+  pointer-events: none;
+}
+.cko-slide[data-state="past"] {
+  transform: translateY(-8%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+}
+.cko-slide[data-state="active"] { z-index: 2; }
+
+.cko-slide[data-theme="charcoal"] { background: var(--charcoal); color: #fff; }
+.cko-slide[data-theme="blue"] { background: var(--blue); color: var(--ink); }
+.cko-slide[data-theme="lightblue"] { background: var(--lightblue); }
+.cko-slide[data-theme="pink"] { background: var(--pink); }
+.cko-slide[data-theme="orange"] { background: var(--orange); }
+.cko-slide[data-theme="green"] { background: var(--green); }
+.cko-slide[data-theme="cream"] { background: var(--cream); }
+
+.cko-slide[data-grid]::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line, rgb(0 0 0 / 0.07)) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--grid-line, rgb(0 0 0 / 0.07)) 2px, transparent 2px);
+  background-size: 64px 64px;
+  animation: cko-grid-in 1.4s ease both;
+}
+.cko-slide[data-theme="charcoal"][data-grid] { --grid-line: rgb(255 255 255 / 0.13); }
+.cko-slide[data-theme="blue"][data-grid],
+.cko-slide[data-theme="pink"][data-grid],
+.cko-slide[data-theme="orange"][data-grid],
+.cko-slide[data-theme="green"][data-grid] { --grid-line: rgb(255 255 255 / 0.32); }
+.cko-slide[data-state="future"]::before { animation: none; opacity: 0; }
+@keyframes cko-grid-in {
+  from { opacity: 0; background-position: 0 40px; }
+  to { opacity: 1; background-position: 0 0; }
+}
+
+/* Corner chrome, like the FY'27 tag on the CKO templates. */
+.cko-chrome {
+  position: absolute;
+  inset: 44px 56px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.cko-chrome-section,
+.cko-chrome-count {
+  font: 800 17px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 14px 9px;
+}
+.cko-slide[data-theme="white"] .cko-chrome-section,
+.cko-slide[data-theme="white"] .cko-chrome-count,
+.cko-slide[data-theme="cream"] .cko-chrome-section,
+.cko-slide[data-theme="cream"] .cko-chrome-count {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------------- Progress, hint, notes, overview ---------------- */
+
+.cko-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgb(255 255 255 / 0.15);
+  z-index: 20;
+}
+.cko-progress span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.cko-root[data-theme="blue"] .cko-progress span { background: var(--charcoal); }
+
+.cko-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 12px);
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgb(20 22 26 / 0.86);
+  color: #fff;
+  font: 500 13px/1 var(--font-inter), sans-serif;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+}
+.cko-hint[data-on] { opacity: 1; transform: translate(-50%, 0); }
+
+.cko-notes {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: min(520px, calc(100vw - 32px));
+  max-height: 62vh;
+  overflow: auto;
+  z-index: 30;
+  background: rgb(20 22 26 / 0.94);
+  color: #f2f2f2;
+  border-radius: 14px;
+  padding: 18px 20px;
+  font: 400 15px/1.5 var(--font-inter), sans-serif;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.4);
+  user-select: text;
+  cursor: auto;
+}
+.cko-notes-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.cko-notes-head span { color: #9aa0a8; white-space: nowrap; }
+.cko-notes-timer {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0 12px;
+  font: 600 13px/1 var(--font-inter), sans-serif;
+  color: var(--orange-light);
+  font-variant-numeric: tabular-nums;
+}
+.cko-notes-body p { margin: 0 0 0.7em; }
+.cko-notes-body ul { margin: 0 0 0.7em; padding-left: 1.1em; }
+.cko-notes-next { margin-top: 10px; color: #9aa0a8; font-size: 13px; }
+.cko-notes-keys { margin-top: 6px; color: #6d737b; font-size: 12px; }
+
+.cko-overview {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: auto;
+  background: rgb(20 22 26 / 0.96);
+  color: #fff;
+  padding: 48px clamp(20px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px 40px;
+  align-content: start;
+  cursor: auto;
+}
+.cko-overview h3 {
+  font: 800 13px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-light);
+  margin: 0 0 12px;
+}
+.cko-overview ol { margin: 0; padding-left: 1.6em; color: #7d838c; }
+.cko-overview li { margin: 0 0 4px; }
+.cko-overview button {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e9e9e9;
+  font: 500 15px/1.4 var(--font-inter), sans-serif;
+}
+.cko-overview button:hover,
+.cko-overview button[data-current] { color: var(--blue); }
+.cko-overview button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.cko-dot { width: 10px; height: 10px; border-radius: 2px; background: #fff; flex: none; }
+.cko-dot[data-theme="charcoal"] { background: #555b65; }
+.cko-dot[data-theme="blue"] { background: var(--blue); }
+.cko-dot[data-theme="lightblue"] { background: var(--lightblue); }
+.cko-dot[data-theme="pink"] { background: var(--pink); }
+.cko-dot[data-theme="orange"] { background: var(--orange); }
+.cko-dot[data-theme="green"] { background: var(--green); }
+.cko-dot[data-theme="cream"] { background: var(--cream); }
+
+/* ---------------- Reveal animations ---------------- */
+
+.s {
+  transition:
+    opacity 0.7s ease var(--d, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) var(--d, 0s),
+    clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s),
+    filter 0.7s ease var(--d, 0s);
+  opacity: 0;
+}
+.s[data-on] { opacity: 1; transform: none; clip-path: inset(0 0 0 0); filter: none; }
+.s-up { transform: translateY(60px); }
+.s-down { transform: translateY(-60px); }
+.s-left { transform: translateX(-90px); }
+.s-right { transform: translateX(90px); }
+.s-fade { transform: none; }
+.s-rise { transform: translateY(180px); }
+.s-pop {
+  transform: scale(0.6);
+  transition-timing-function: ease, cubic-bezier(0.34, 1.7, 0.5, 1), ease, ease;
+}
+.s-zoom { transform: scale(1.12); filter: blur(10px); }
+.s-wipe { opacity: 1; clip-path: inset(0 100% 0 0); }
+.s-drop { transform: translateY(-140px) rotate(-8deg); transition-timing-function: ease, cubic-bezier(0.34, 1.5, 0.5, 1), ease, ease; }
+.s-tilt { transform: perspective(1400px) rotateY(-28deg) translateX(-80px); }
+.s-stamp {
+  transform: scale(2.6) rotate(-14deg);
+  transition-timing-function: ease, cubic-bezier(0.5, 0, 0.3, 1.4), ease, ease;
+  transition-duration: 0.25s, 0.45s, 0s, 0s;
+}
+
+/* Things that keep moving while the slide is up. */
+.cko-float { animation: cko-float 5s ease-in-out infinite; }
+.cko-float-slow { animation: cko-float 8s ease-in-out infinite; }
+@keyframes cko-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -16px; rotate: 1.2deg; }
+}
+.cko-wobble { animation: cko-wobble 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes cko-wobble {
+  0%, 100% { rotate: -3deg; scale: 1 1; }
+  50% { rotate: 3deg; scale: 1 1.04; }
+}
+.cko-spin { animation: cko-spin 18s linear infinite; }
+@keyframes cko-spin { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cko-slide, .s { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .cko-float, .cko-float-slow, .cko-wobble, .cko-spin , .cko-marquee-track { animation: none !important; }
+}
+
+/* ---------------- Type ---------------- */
+
+.cko-wide {
+  font-family: var(--wide);
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+.cko-h1 { font-size: 150px; }
+.cko-h2 { font-size: 96px; }
+.cko-h3 { font-size: 60px; }
+.cko-h4 { font-size: 36px; line-height: 1; }
+.cko-kicker {
+  font: 800 22px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cko-body { font-size: 34px; line-height: 1.35; font-weight: 400; }
+.cko-small { font-size: 26px; line-height: 1.4; }
+.cko-caption { font-size: 20px; line-height: 1.35; color: var(--gray); }
+.cko-slide[data-theme="charcoal"] .cko-caption { color: #a5abb4; }
+.cko-quote { font-size: 46px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+
+/* ---------------- Pieces ---------------- */
+
+.cko-pad { position: absolute; inset: 150px 120px 110px; }
+
+.cko-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.cko-shadow { box-shadow: 0 30px 80px rgb(0 0 0 / 0.18), 0 6px 20px rgb(0 0 0 / 0.1); }
+.cko-frame { border-radius: 14px; overflow: hidden; background: #fff; }
+
+.cko-tag {
+  display: inline-block;
+  padding: 12px 18px 11px;
+  background: var(--ink);
+  color: #fff;
+  font: 800 20px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cko-chip {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 3px solid currentColor;
+  border-radius: 999px;
+  font: 700 28px/1 var(--font-inter), sans-serif;
+}
+
+.cko-stamp {
+  display: inline-block;
+  padding: 16px 30px 12px;
+  border: 7px solid currentColor;
+  border-radius: 14px;
+  font: 900 64px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  rotate: -9deg;
+  background: rgb(255 255 255 / 0.9);
+  mix-blend-mode: multiply;
+}
+.cko-stamp[data-kind="cut"] { color: #d93a1e; }
+.cko-stamp[data-kind="picked"] { color: #1d8f3a; }
+
+.cko-why {
+  border-left: 8px solid var(--orange);
+  padding: 10px 0 10px 28px;
+}
+.cko-why h4 { margin: 0 0 10px; }
+
+.cko-sticky {
+  width: 330px;
+  min-height: 330px;
+  padding: 30px 28px;
+  font: 500 27px/1.3 var(--font-inter), sans-serif;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.16);
+}
+
+.cko-todo {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 2px dashed #c7a400;
+  background: #fff6b0;
+  color: #5c4b00;
+  font: 600 20px/1.35 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cko-root[data-hide-todos] .cko-todo { display: none; }
+
+.cko-marquee { overflow: hidden; }
+.cko-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cko-marquee 26s linear infinite;
+}
+@keyframes cko-marquee { to { transform: translateX(-50%); } }
+
+.cko-bars > div > div {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  font: 800 26px/1 var(--wide);
+  font-stretch: 125%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cko-book { position: relative; perspective: 2400px; }
+.cko-book img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.7s;
+  backface-visibility: hidden;
+}
+.cko-book img[data-state="past"] { transform: rotateY(-100deg); opacity: 0; }
+.cko-book img[data-state="future"] { opacity: 0; transition: none; }
