@@ -82,11 +82,6 @@ export function PenDraw({ at = 0, d = 0.3 }: { at?: number; d?: number }) {
   const stroke = (s: string) => fix(s).replaceAll("<path ", '<path pathLength="1" ');
   return (
     <div className="ck-pen" data-on={on ? "" : undefined}>
-      <div className="ck-pen-bar" aria-hidden>
-        {["select", "shape", "text", "pen", "sticky"].map((t) => (
-          <span key={t} className={`ck-pen-tool ck-pen-${t}`} data-active={t === "pen" ? "" : undefined} />
-        ))}
-      </div>
       <svg viewBox="0 100 650 410" fill="none" className="ck-pen-art" role="img" aria-label="The CKO letters being drawn with a marker-like pen" overflow="visible">
         {["o", "k", "c"].map((p) => (
           <g
