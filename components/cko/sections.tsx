@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { R, Site, useOn, type SectionDef } from "./Site";
 import { Book, ColorScale, Cycle, src } from "./pieces";
 import { Letters, PenDraw } from "./marks";
@@ -219,6 +219,9 @@ function PastThemes() {
   );
 }
 
+// How much the drawn letters shrink as they settle into the mark (matches .ck-pen[data-bare]).
+const SCALE = 0.74;
+
 // Pairs for the mark's color pickers: fill, then outline.
 const MARK_COLORS: { name: string; f: string; s: string }[] = [
   { name: "White", f: "#ffffff", s: "#282c33" },
@@ -234,8 +237,37 @@ function PenSection() {
   const bare = useOn(1);
   const [pick, setPick] = useState(0);
   const c = MARK_COLORS[pick];
+  const root = useRef<HTMLDivElement>(null);
+  // Once the heading fades, center the mark, caption and swatches as one group
+  // in the slide. Measured, because the heading above sets where the canvas sits.
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const place = () => {
+      const pen = el.querySelector<HTMLElement>(".ck-pen");
+      const art = el.querySelector<SVGElement>(".ck-pen-art");
+      const foot = el.querySelector<HTMLElement>(".ck-pensec-foot");
+      const sec = el.closest("section");
+      if (!pen || !art || !foot || !sec) return;
+      const s = sec.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      // layout positions, unaffected by the transform on .ck-pen
+      let top = 0;
+      for (let n: HTMLElement | null = pen; n && n !== el; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+      const penMid = box.top - s.top + top + pen.offsetHeight / 2;
+      const logoH = pen.offsetHeight * 0.84 * SCALE;
+      const gap = s.height * 0.035;
+      const group = logoH + gap + foot.offsetHeight;
+      const groupTop = (s.height - group) / 2;
+      el.style.setProperty("--pen-dy", `${groupTop + logoH / 2 - penMid}px`);
+      el.style.setProperty("--foot-top", `${groupTop + logoH + gap - (box.top - s.top)}px`);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, []);
   return (
-    <div className="ck-pensec" data-bare={bare ? "" : undefined}>
+    <div ref={root} className="ck-pensec" data-bare={bare ? "" : undefined}>
       <div className="ck-pensec-head">
         <Head eyebrow="Inspiration" title="And our own pen tool." lede="Drawn like a marker on a Lucid canvas, so it feels made by hand." />
       </div>
