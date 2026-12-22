@@ -810,3 +810,17 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 @media (prefers-reduced-motion: reduce) {
   .ck-hero-logo[data-on] { animation: none; --ck-hf: #2888fa; --ck-hs: #b5d6ff; }
 }
+
+/* ---------------- Typography ---------------- */
+
+.ck-type { align-items: start; text-align: left; margin-top: 7vh; }
+.ck-type-col { border-top: 2px solid var(--ink); padding-top: 3vh; }
+.ck-type .ck-lede { margin-left: 0; }
+.ck-type-wide { font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+.ck-type-reg { font-weight: 400; letter-spacing: -0.01em; }
+.ck-type-aa { font-size: clamp(90px, 11vw, 230px); line-height: 0.9; color: var(--ink); }
+.ck-type-aa.ck-type-wide { text-transform: none; }
+.ck-type-name { font-size: clamp(18px, 1.5vw, 30px); font-weight: 600; margin: 2.4vh 0 0; letter-spacing: -0.01em; }
+.ck-type-sample { font-size: clamp(18px, 1.7vw, 34px); line-height: 1.25; margin: 1.6vh 0 0; color: var(--ink); max-width: 30ch; overflow-wrap: anywhere; }
+.ck-type-sample.ck-type-wide { line-height: 1.05; }
+@media (max-width: 800px) { .ck-type { grid-template-columns: 1fr; gap: 4vh; } }

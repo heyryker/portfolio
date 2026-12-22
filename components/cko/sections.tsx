@@ -414,6 +414,50 @@ const sections: SectionDef[] = [
     ),
   },
   {
+    id: "type",
+    label: "Typography",
+    steps: 1,
+    minutes: 1.5,
+    notes: (
+      <>
+        <p>Two cuts of Lucid’s typeface: Graphik Wide for headlines and the lockup, Graphik Regular for everything else.</p>
+        <p>Graphik isn’t licensed for the web, so this page sets it in close stand-ins. In the real files it’s Graphik.</p>
+      </>
+    ),
+    content: (
+      <div className="ck-center">
+        <R a="up" className="ck-eyebrow">
+          Typography
+        </R>
+        <R a="up" d={0.08} as="h2" className="ck-title">
+          Two cuts of Graphik.
+        </R>
+        <div className="ck-two ck-type">
+          <R a="up" d={0.3} className="ck-type-col">
+            <div className="ck-type-aa ck-type-wide">Aa</div>
+            <h3 className="ck-type-name">Graphik Wide</h3>
+            <p className="ck-type-sample ck-type-wide">
+              Strong past,
+              <br />
+              strong future
+            </p>
+            <p className="ck-lede">Headlines and the lockup.</p>
+          </R>
+          <R at={1} a="up" className="ck-type-col">
+            <div className="ck-type-aa ck-type-reg">Aa</div>
+            <h3 className="ck-type-name">Graphik Regular</h3>
+            <p className="ck-type-sample ck-type-reg">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ
+              <br />
+              abcdefghijklmnopqrstuvwxyz 0123456789
+            </p>
+            <p className="ck-lede">Body copy, captions and slides.</p>
+          </R>
+        </div>
+      </div>
+    ),
+  },
+  {
     id: "sketches",
     label: "Characters",
     minutes: 2.5,
