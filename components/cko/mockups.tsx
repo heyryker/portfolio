@@ -376,6 +376,13 @@ export function HypeVideo() {
   const { active } = useSection();
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -392,8 +399,10 @@ export function HypeVideo() {
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== "m" || e.metaKey || e.ctrlKey) return;
-      setMuted((m) => !m);
+      if (e.metaKey || e.ctrlKey) return;
+      const k = e.key.toLowerCase();
+      if (k === "m") setMuted((m) => !m);
+      if (k === "p") toggle();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -412,10 +421,18 @@ export function HypeVideo() {
         loop
         preload={active ? "auto" : "metadata"}
         aria-label="The CKO FY27 hype video: a storyteller reads Lucid's history like a bedtime story"
+        onClick={toggle}
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
       />
-      <button type="button" className="ck-hype-sound" onClick={() => setMuted((m) => !m)} aria-pressed={!muted}>
-        {muted ? "Sound off · M" : "Sound on · M"}
-      </button>
+      <div className="ck-hype-controls">
+        <button type="button" className="ck-hype-sound" onClick={toggle} aria-pressed={paused}>
+          {paused ? "Play · P" : "Pause · P"}
+        </button>
+        <button type="button" className="ck-hype-sound" onClick={() => setMuted((m) => !m)} aria-pressed={!muted}>
+          {muted ? "Sound off · M" : "Sound on · M"}
+        </button>
+      </div>
     </div>
   );
 }

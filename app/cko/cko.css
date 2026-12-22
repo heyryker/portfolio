@@ -756,8 +756,9 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 .ck-hype { position: absolute; inset: 0; background: #000; }
 .ck-hype ~ .ck-bleed-cap { z-index: 2; }
 .ck-hype video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ck-hype video { cursor: pointer; }
+.ck-hype-controls { position: absolute; right: 4vw; bottom: 5vh; z-index: 3; display: flex; gap: 8px; }
 .ck-hype-sound {
-  position: absolute; right: 4vw; bottom: 5vh; z-index: 3;
   font: 600 13px/1 inherit; letter-spacing: 0.02em;
   color: #fff; background: rgb(0 0 0 / 0.45); border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 999px; padding: 10px 16px; cursor: pointer; backdrop-filter: blur(8px);
