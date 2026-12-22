@@ -766,10 +766,10 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 
 /* ---------------- Ideas that didn't make it ---------------- */
 
-.ck-cut { position: absolute; inset: 0; display: grid; grid-template-columns: 36% 64%; align-items: center; background: #fff; }
-.ck-cut-text { padding: 0 3vw 0 7vw; }
+.ck-cut { position: absolute; inset: 0; display: grid; grid-template-columns: 40% 60%; align-items: center; background: #fff; }
+.ck-cut-text { padding: 0 2vw 0 7vw; }
 .ck-cut-text .ck-lede { margin-left: 0; }
-.ck-cut-title { position: relative; display: inline-block; }
+.ck-cut-title { position: relative; display: block; font-size: clamp(30px, 3.5vw, 70px); }
 .ck-cut-title span { text-decoration: line-through; text-decoration-thickness: 0.09em; text-decoration-color: transparent; transition: color 0.6s ease 0.2s, text-decoration-color 0.4s ease; }
 .ck-cut[data-struck] .ck-cut-title span { color: #9a9aa0; text-decoration-color: #f24822; }
 .ck-cut-img { display: grid; place-items: center; padding: 6vh 5vw 6vh 1vw; min-height: 0; height: 100%; }
@@ -783,3 +783,9 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 /* The closing photo: the last press clears the caption (and its scrim). */
 .ck-bleed-cap { transition: opacity 0.9s ease; }
 .ck-bleed[data-bare] .ck-bleed-cap { opacity: 0; }
+
+/* Typesetting: balanced headlines, no one-word last lines in body copy. */
+.ck h1, .ck h2, .ck h3, .ck-title, .ck-cut-title { text-wrap: balance; }
+.ck p, .ck li, .ck figcaption, .ck-lede { text-wrap: pretty; }
+.ck .ck-cut-title { text-wrap: balance; }
+.ck-three .ck-lede, .ck-two .ck-lede { text-wrap: balance; }
