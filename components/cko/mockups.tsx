@@ -56,11 +56,28 @@ export const MOODS = [
 ];
 
 export function Pitch() {
-  const { step, seen } = useSection();
+  const { step, seen, active } = useSection();
   const s = seen ? step : -1;
+  // Left/right or the numbers flip between boards without leaving the slide.
+  // A pick only holds for the step it was made on, so the down arrow carries on as before.
+  const [pick, setPick] = useState<{ at: number; v: number } | null>(null);
+  const shown = pick && pick.at === s ? pick.v : s;
+  const flipTo = (v: number) => setPick({ at: s, v: Math.max(1, Math.min(MOODS.length, v)) });
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const cur = Math.max(1, shown);
+      setPick({ at: s, v: Math.max(1, Math.min(MOODS.length, cur + (e.key === "ArrowRight" ? 1 : -1))) });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, s, shown]);
   return (
-    <div className="ck-pitch">
-      <div className="ck-pitch-intro" data-off={s >= 1 ? "" : undefined}>
+    <div className="ck-pitch" data-claims-arrows="">
+      <div className="ck-pitch-intro" data-off={shown >= 1 ? "" : undefined}>
         <p className="ck-eyebrow">The pitch</p>
         <h2 className="ck-display">
           Four directions
@@ -69,7 +86,7 @@ export function Pitch() {
         </h2>
       </div>
       {MOODS.map((m, i) => {
-        const state = s < i + 1 ? "next" : s === i + 1 ? "on" : "past";
+        const state = shown < i + 1 ? "next" : shown === i + 1 ? "on" : "past";
         return (
           <figure key={m.f} className="ck-board" data-state={state}>
             <img src={src(m.f)} alt={m.alt} draggable={false} />
@@ -81,6 +98,20 @@ export function Pitch() {
           </figure>
         );
       })}
+      <nav className="ck-pitch-nav" data-noadvance="" aria-label="Pitch boards" data-show={s >= 1 ? "" : undefined}>
+        {MOODS.map((m, i) => (
+          <button
+            key={m.f}
+            type="button"
+            aria-label={`Board ${i + 1}: ${m.n}`}
+            aria-current={shown === i + 1 ? "true" : undefined}
+            tabIndex={s >= 1 ? 0 : -1}
+            onClick={() => flipTo(i + 1)}
+          >
+            0{i + 1}
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
