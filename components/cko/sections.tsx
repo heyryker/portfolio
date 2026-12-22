@@ -210,7 +210,7 @@ function PastThemes() {
           <div className="ck-theme-year">2026</div>
           <div className="ck-theme-card ck-theme-next" data-shown={shown ? "" : undefined}>
             <span className="ck-theme-q" aria-hidden={shown}>?</span>
-            <Letters alt="CKO in bubble letters" className="ck-theme-cko" at={1} d={0.1} gap={0.1} />
+            <Letters logo="lockup" alt="CKO lockup: Strong past, strong future" className="ck-theme-cko" at={1} d={0.1} gap={0.1} />
           </div>
         </R>
       </div>
@@ -318,7 +318,7 @@ const sections: SectionDef[] = [
     notes: (
       <>
         <p>Every kick-off gets a theme: Stronger together, Go all in, Our time, We are Lucid, Further faster.</p>
-        <p>Next press fills in 2026.</p>
+        <p>Next press fills in 2026: Strong past, strong future.</p>
       </>
     ),
     content: <PastThemes />,
