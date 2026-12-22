@@ -790,3 +790,23 @@ svg.ck-mark-logo { margin: 0 auto; width: min(58vw, 80vh); }
 .ck p, .ck li, .ck figcaption, .ck-lede { text-wrap: pretty; }
 .ck .ck-cut-title { text-wrap: balance; }
 .ck-three .ck-lede, .ck-two .ck-lede { text-wrap: balance; }
+
+/* Opening logo: once it has inflated, it fades through the CKO palette,
+   monochrome each time: saturated fill, the lighter tint as the stroke.
+   Two registered color properties animate on the svg; the paths read them. */
+@property --ck-hf { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --ck-hs { syntax: "<color>"; inherits: true; initial-value: #282c33; }
+.ck-hero-logo[data-on] { animation: ck-tint 1s ease 2.4s forwards, ck-cyc 16s ease 3.4s infinite; }
+.ck-hero-logo path[fill="white"]:not(mask path) { fill: var(--ck-hf); }
+.ck-hero-logo path[stroke="#282C33"]:not(mask path) { stroke: var(--ck-hs); }
+@keyframes ck-tint { to { --ck-hf: #2888fa; --ck-hs: #b5d6ff; } }
+@keyframes ck-cyc {
+  0%, 18.75% { --ck-hf: #2888fa; --ck-hs: #b5d6ff; }
+  25%, 43.75% { --ck-hf: #ff80df; --ck-hs: #fec1ef; }
+  50%, 68.75% { --ck-hf: #fc9432; --ck-hs: #ffca73; }
+  75%, 93.75% { --ck-hf: #54c45e; --ck-hs: #8ee895; }
+  100% { --ck-hf: #2888fa; --ck-hs: #b5d6ff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-hero-logo[data-on] { animation: none; --ck-hf: #2888fa; --ck-hs: #b5d6ff; }
+}
