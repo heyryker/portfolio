@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { YEAR_ART } from "./years";
 import { useOn, useSection } from "./Site";
 import { src } from "./pieces";
 
@@ -156,9 +157,31 @@ export function StickerStorm({ d = 0.9 }: { d?: number }) {
 /* ------------------------------------------------------------------ */
 
 // Every year inflates in the same spot (where Ryker placed 2008), one at a
-// time and digit by digit, like the logo. The last one stays.
-const YEARS = ["year-2008.svg", "year-2010.webp", "year-2017.webp", "year-2020.webp", "year-2025.webp", "year-2026.webp"];
-const DIGIT_CUTS = [0, 26, 50, 74, 100];
+// time and digit by digit, like the logo. The last one stays. The art is the
+// vector mock-ups from the Figma file (components/cko/years.ts).
+const YEARS = ["2008", "2010", "2017", "2020", "2025", "2026"];
+
+function Year({ y, state }: { y: string; state: "on" | "gone" | "off" }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const art = YEAR_ART[y];
+  const paint = art.parts.map((html, i) => ({ html: html.replaceAll("_40000001_48456", `_${uid}`), i, z: art.paint[i] })).sort((a, b) => a.z - b.z);
+  return (
+    <svg
+      viewBox={art.viewBox}
+      className="ck-hy-year"
+      data-on={state === "on" ? "" : undefined}
+      data-gone={state === "gone" ? "" : undefined}
+      role="img"
+      aria-label={state === "on" ? `${y} in bubble letters` : undefined}
+      aria-hidden={state === "on" ? undefined : true}
+      overflow="visible"
+    >
+      {paint.map((p) => (
+        <g key={p.i} className="ck-hy-d" style={{ animationDelay: `${0.4 + p.i * 0.13}s` }} dangerouslySetInnerHTML={{ __html: p.html }} />
+      ))}
+    </svg>
+  );
+}
 
 export function HeadYears() {
   const { active } = useSection();
@@ -172,7 +195,7 @@ export function HeadYears() {
     const tick = () => {
       k += 1;
       setI(k);
-      if (k < YEARS.length - 1) id = setTimeout(tick, k === -1 ? 700 : 2300);
+      if (k < YEARS.length - 1) id = setTimeout(tick, 2300);
     };
     let id = setTimeout(tick, 700);
     return () => clearTimeout(id);
@@ -180,26 +203,9 @@ export function HeadYears() {
   return (
     <div className="ck-head-years">
       <img className="ck-hy-scene" src={src("hype-scene.webp")} alt="The storyteller reading from a book on the set" draggable={false} />
-      <div className="ck-hy-spot" aria-live="off">
-        {YEARS.map((f, k) => (
-          <div key={f} className="ck-hy-year" data-on={k === i ? "" : undefined} data-gone={k < i ? "" : undefined}>
-            {DIGIT_CUTS.slice(0, 4).map((left, n) => {
-              const right = 100 - DIGIT_CUTS[n + 1];
-              return (
-                <img
-                  key={n}
-                  src={src(f)}
-                  alt={n === 0 && k === i ? `${f.slice(5, 9)} in bubble letters` : ""}
-                  draggable={false}
-                  style={{
-                    clipPath: `inset(-20% ${n === 3 ? -20 : right}% -20% ${n === 0 ? -20 : left}%)`,
-                    transformOrigin: `${(left + DIGIT_CUTS[n + 1]) / 2}% 60%`,
-                    animationDelay: `${n * 0.12}s`,
-                  }}
-                />
-              );
-            })}
-          </div>
+      <div className="ck-hy-spot">
+        {YEARS.map((y, k) => (
+          <Year key={y} y={y} state={k === i ? "on" : k < i ? "gone" : "off"} />
         ))}
       </div>
       <img className="ck-hy-cutout" src={src("hype-cutout.webp")} alt="" draggable={false} />
@@ -209,93 +215,133 @@ export function HeadYears() {
 
 /* ------------------------------------------------------------------ */
 
-// The sweatshirt is wrapped around an elliptical "body": the front photo on the
-// near half, the back photo on the far half, in thin vertical strips. Strip
-// edges sit at x = sin(t) so the straight-on view matches the photo exactly,
-// and turning it shows real depth instead of a flat card.
-const SHIRT_STRIPS = 30;
-const SHIRT_A = 50; // half width, in container units (cqw)
-const SHIRT_B = 22; // half depth
-
-type Strip = { x: number; z: number; w: number; phi: number; from: number; k: number; shade: number };
-
-function shirtStrips(back: boolean): Strip[] {
-  return Array.from({ length: SHIRT_STRIPS }, (_, i) => {
-    const t0 = -Math.PI / 2 + (i / SHIRT_STRIPS) * Math.PI + (back ? Math.PI : 0);
-    const t1 = t0 + Math.PI / SHIRT_STRIPS;
-    const ax = SHIRT_A * Math.sin(t0), az = SHIRT_B * Math.cos(t0);
-    const bx = SHIRT_A * Math.sin(t1), bz = SHIRT_B * Math.cos(t1);
-    const tx = bx - ax, tz = bz - az;
-    const tm = (t0 + t1) / 2;
-    const from = back ? (1 - Math.sin(t0)) / 2 : (Math.sin(t0) + 1) / 2;
-    return {
-      x: (ax + bx) / 2,
-      z: (az + bz) / 2,
-      w: Math.hypot(tx, tz),
-      phi: (Math.atan2(-tz, tx) * 180) / Math.PI,
-      from,
-      // the strip is tilted, so stretch its slice of the photo to fill it
-      k: Math.hypot(tx, tz) / Math.abs(tx),
-      shade: 1 - 0.38 * Math.abs(Math.sin(tm)) ** 2,
-    };
-  });
-}
-
-const FRONT = shirtStrips(false);
-const BACK = shirtStrips(true);
-
-export function Shirt() {
-  const face = (f: string, strips: Strip[]) =>
-    strips.map((st, i) => (
-      <span
-        key={f + i}
-        className="ck-shirt-strip"
-        style={{
-          width: `${st.w + 0.9}cqw`,
-          marginLeft: `${-(st.w + 0.9) / 2}cqw`,
-          transform: `translate3d(${st.x}cqw, 0, ${st.z}cqw) rotateY(${st.phi}deg)`,
-          backgroundImage: `url(${src(f)})`,
-          backgroundSize: `${100 * st.k}cqw 100%`,
-          backgroundPosition: `${-st.from * 100 * st.k}cqw 0`,
-          filter: `brightness(${st.shade})`,
-        }}
-      />
-    ));
-  return (
-    <div className="ck-shirt" role="img" aria-label="Black Lucid crewneck sweatshirt with a woven tag on the left chest, turning slowly">
-      <div className="ck-shirt-spin">
-        {face("shirt-front.webp", FRONT)}
-        {face("shirt-back.webp", BACK)}
-      </div>
-      <div className="ck-shirt-shadow" />
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* The six crayons that came with the activity book                    */
 /* ------------------------------------------------------------------ */
 
 const CRAYONS = ["#2888FA", "#FC8432", "#54C45E", "#FF80DF", "#FFCA73", "#282C33"];
+const CRAYON_NAMES = ["blue", "orange", "green", "pink", "yellow", "charcoal"];
 
+/**
+ * The six crayons that came with the book, standing in their cardboard box.
+ * Pick one up and it works like a pen tool: scribble anywhere on the slide.
+ * Click it again (or press Escape) to put it back. Leaving the slide clears it.
+ */
 export function Crayons({ d = 1.2 }: { d?: number }) {
   const on = useOn(0);
+  const { active } = useSection();
+  const [pen, setPen] = useState(-1);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const last = useRef<{ x: number; y: number } | null>(null);
+
+  // Size the canvas to the slide and clear it whenever the slide is left.
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c) return;
+    const fit = () => {
+      const r = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      c.width = Math.round(r.width * dpr);
+      c.height = Math.round(r.height * dpr);
+    };
+    fit();
+    if (!active) {
+      const id = setTimeout(() => setPen(-1), 0);
+      return () => clearTimeout(id);
+    }
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [active]);
+
+  useEffect(() => {
+    if (pen < 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPen(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pen]);
+
+  const point = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr };
+  };
+  const draw = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const ctx = e.currentTarget.getContext("2d");
+    const from = last.current;
+    if (!ctx || !from || pen < 0) return;
+    const to = point(e);
+    const dpr = window.devicePixelRatio || 1;
+    ctx.strokeStyle = CRAYONS[pen];
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    // two slightly offset passes give it a waxy, crayon-ish edge
+    for (const [w, a, o] of [[9, 0.9, 0], [4, 0.5, 2.2]] as const) {
+      ctx.globalAlpha = a;
+      ctx.lineWidth = w * dpr;
+      ctx.beginPath();
+      ctx.moveTo(from.x + o, from.y - o);
+      ctx.lineTo(to.x + o, to.y - o);
+      ctx.stroke();
+    }
+    last.current = to;
+  };
+
   return (
-    <div className="ck-crayons" data-on={on ? "" : undefined} aria-label="Six crayons in the CKO colors came with the book" role="img">
-      {CRAYONS.map((c, i) => (
-        <svg key={c} viewBox="0 0 40 260" className="ck-crayon" style={{ ["--i" as string]: i, ["--d" as string]: `${d + i * 0.14}s` }} aria-hidden>
-          <path d="M20 2 L33 46 H7 Z" fill={c} />
-          <path d="M20 2 L24 16 H16 Z" fill="#000" opacity="0.18" />
-          <rect x="5" y="44" width="30" height="212" rx="6" fill={c} />
-          <rect x="5" y="70" width="30" height="150" fill="#fff" opacity="0.92" />
-          <rect x="5" y="70" width="30" height="150" fill={c} opacity="0.22" />
-          <rect x="5" y="78" width="30" height="5" fill={c} />
-          <rect x="5" y="207" width="30" height="5" fill={c} />
-          <text x="20" y="146" fill={c} fontSize="13" fontWeight="800" textAnchor="middle" transform="rotate(-90 20 146)" fontFamily="var(--wide), sans-serif">CKO</text>
-          <rect x="5" y="44" width="8" height="212" rx="4" fill="#fff" opacity="0.18" />
-        </svg>
-      ))}
-    </div>
+    <>
+      <canvas
+        ref={canvas}
+        className="ck-scribble"
+        data-noadvance=""
+        data-pen={pen >= 0 ? "" : undefined}
+        style={{ ["--pen" as string]: pen >= 0 ? CRAYONS[pen] : "transparent" }}
+        aria-hidden
+        onPointerDown={(e) => {
+          if (pen < 0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          last.current = point(e);
+          draw(e);
+        }}
+        onPointerMove={(e) => {
+          if (last.current) draw(e);
+        }}
+        onPointerUp={() => (last.current = null)}
+        onPointerCancel={() => (last.current = null)}
+      />
+      <div className="ck-crayons" data-on={on ? "" : undefined}>
+        <div className="ck-crayon-row">
+          {CRAYONS.map((c, i) => (
+            <button
+              key={c}
+              type="button"
+              className="ck-crayon"
+              data-picked={pen === i ? "" : undefined}
+              aria-pressed={pen === i}
+              aria-label={`${CRAYON_NAMES[i]} crayon${pen === i ? ", drawing. Click to put it back" : ". Click to draw on the slide"}`}
+              style={{ ["--i" as string]: i, ["--d" as string]: `${d + i * 0.12}s` }}
+              onClick={() => setPen((p) => (p === i ? -1 : i))}
+            >
+              <svg viewBox="0 0 40 260" aria-hidden>
+                <path d="M20 2 L33 46 H7 Z" fill={c} />
+                <path d="M20 2 L24 16 H16 Z" fill="#000" opacity="0.18" />
+                <rect x="5" y="44" width="30" height="212" rx="6" fill={c} />
+                <rect x="5" y="70" width="30" height="150" fill="#fff" opacity="0.92" />
+                <rect x="5" y="70" width="30" height="150" fill={c} opacity="0.22" />
+                <rect x="5" y="78" width="30" height="5" fill={c} />
+                <rect x="5" y="207" width="30" height="5" fill={c} />
+                <rect x="5" y="44" width="8" height="212" rx="4" fill="#fff" opacity="0.18" />
+              </svg>
+            </button>
+          ))}
+        </div>
+        <div className="ck-crayon-box" aria-hidden>
+          <span>CKO</span>
+          <small>6 crayons</small>
+        </div>
+      </div>
+    </>
   );
 }
 

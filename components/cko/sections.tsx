@@ -3,7 +3,7 @@
 import { R, Site, Todo, useOn, type SectionDef } from "./Site";
 import { Book, ColorScale, Cycle, src } from "./pieces";
 import { Letters, PenDraw } from "./marks";
-import { Collage, Crayons, HeadYears, HypeVideo, IMac, Pitch, Shirt, StickerStorm } from "./mockups";
+import { Collage, Crayons, HeadYears, HypeVideo, IMac, Pitch, StickerStorm } from "./mockups";
 
 /* eslint-disable @next/next/no-img-element -- see pieces.tsx */
 
@@ -87,6 +87,29 @@ function Bleed({ f, alt, eyebrow, title, children }: { f: string; alt: string; e
   );
 }
 
+/** An idea that didn't make it: the pitch on step 0, the reason (and a strike) on step 1. */
+function Cut({ f, alt, eyebrow = "Didn’t make it", title, why }: { f: string; alt: string; eyebrow?: string; title: React.ReactNode; why: React.ReactNode }) {
+  const struck = useOn(1);
+  return (
+    <div className="ck-cut" data-struck={struck ? "" : undefined}>
+      <div className="ck-cut-text">
+        <R a="fade" className="ck-eyebrow">
+          {eyebrow}
+        </R>
+        <R a="up" d={0.1} as="h2" className="ck-title ck-cut-title">
+          <span>{title}</span>
+        </R>
+        <R at={1} a="up" d={0.5} as="p" className="ck-lede ck-cut-why">
+          {why}
+        </R>
+      </div>
+      <R a="zoom" d={0.15} className="ck-cut-img">
+        <Img f={f} alt={alt} />
+      </R>
+    </div>
+  );
+}
+
 function ShirtSection() {
   const zoom = useOn(1);
   return (
@@ -103,7 +126,7 @@ function ShirtSection() {
         </R>
       </div>
       <R a="zoom" d={0.2} className="ck-shirt-stage">
-        <Shirt />
+        <Img f="shirt-front.webp" alt="Black Lucid crewneck sweatshirt with a woven tag on the left chest" className="ck-shirt-full" />
       </R>
       <div className="ck-shirt-zoom">
         <Img f="shirt-closeup.webp" alt="Close-up of the woven Lucid tag on the sweatshirt's left chest" />
@@ -249,6 +272,14 @@ const sections: SectionDef[] = [
         </R>
       </Bleed>
     ),
+  },
+  {
+    id: "sandbox",
+    label: "Sandbox",
+    steps: 1,
+    minutes: 1,
+    notes: <p>Another type treatment that never left the sandbox. A soft, chunky serif. It read more like a soap brand than us, so it stayed in the sandbox.</p>,
+    content: <Cut f="sandbox-type.svg" alt="CKO in a soft, chunky blue serif" eyebrow="Round one" title="A softer serif." why="Never left the sandbox. Not really our vibe." />,
   },
   {
     id: "line",
@@ -451,6 +482,21 @@ const sections: SectionDef[] = [
     ),
   },
   {
+    id: "avatars",
+    label: "Avatar site",
+    steps: 1,
+    minutes: 1.5,
+    notes: <p>I wanted a site where every Lucidite could build their own avatar in the character style, like Notion Faces. When the style moved from characters to graffiti lettering it no longer fit, and it would have needed real engineering time.</p>,
+    content: (
+      <Cut
+        f="pitch-avatars.webp"
+        alt="Board notes: a website for Lucidites to customize their own avatar, with Notion Faces as the reference"
+        title="Build your own avatar."
+        why="The style went graffiti instead of characters, and it needed engineering time we didn’t have."
+      />
+    ),
+  },
+  {
     id: "letters",
     label: "Letters as art",
     minutes: 2,
@@ -499,6 +545,21 @@ const sections: SectionDef[] = [
     content: <Bleed f="booth.webp" alt="Mock-up of the backdrop built as a lit stage set with chairs and a screen" eyebrow="For approval" title="Pictured in the room." />,
   },
   {
+    id: "set",
+    label: "Physical set",
+    steps: 1,
+    minutes: 1.5,
+    notes: <p>I pushed for a more physical set: crates, cut-out shapes, things you could walk around. Events already works with a vendor for large backdrops, so we went with a printed wall.</p>,
+    content: (
+      <Cut
+        f="pitch-set.webp"
+        alt="Board of set design references: crate walls, cut-out shapes, pegboard type and painted flats"
+        title="A set you could walk through."
+        why="Events already has a vendor for large backdrops, so it stayed a printed wall."
+      />
+    ),
+  },
+  {
     id: "posters",
     label: "Posters",
     dark: true,
@@ -529,8 +590,16 @@ const sections: SectionDef[] = [
     ),
   },
   {
-    id: "video",
+    id: "still",
     label: "Hype video",
+    dark: true,
+    minutes: 1,
+    notes: <p>The hype video, before it plays. Talk about the idea here: a storyteller reads Lucid’s history like a bedtime story.</p>,
+    content: <Bleed f="hype-still.webp" alt="The hype video's title frame, Strong past, CKO, strong future, on a TV in a living room" eyebrow="Art direction" title="The hype video." />,
+  },
+  {
+    id: "video",
+    label: "Video",
     dark: true,
     minutes: 2,
     notes: (
@@ -542,14 +611,6 @@ const sections: SectionDef[] = [
     content: (
       <div className="ck-bleed">
         <HypeVideo />
-        <div className="ck-bleed-cap" data-dark>
-          <R a="up" className="ck-eyebrow">
-            Art direction
-          </R>
-          <R a="up" d={0.1} as="h2" className="ck-title">
-            The hype video.
-          </R>
-        </div>
       </div>
     ),
   },
@@ -571,6 +632,36 @@ const sections: SectionDef[] = [
           </R>
         </div>
       </div>
+    ),
+  },
+  {
+    id: "dance",
+    label: "Dance numbers",
+    steps: 1,
+    minutes: 1,
+    notes: <p>For the hype video I proposed choreographed dance numbers, a full “Lucical”. It didn’t get the enthusiasm from the team, so the story stayed with the storyteller.</p>,
+    content: (
+      <Cut
+        f="pitch-dance.webp"
+        alt="Board of music video and Peacemaker intro references with notes asking for at least two choreographed dance numbers"
+        title="At least two dance numbers."
+        why="It didn’t get the team’s enthusiasm. The story stayed with the storyteller."
+      />
+    ),
+  },
+  {
+    id: "collabs",
+    label: "Collabs",
+    steps: 1,
+    minutes: 1,
+    notes: <p>For swag I pitched brand crossovers, like Jet-Puffed x Kizik or Chili’s x Tecovas. Budget ruled it out.</p>,
+    content: (
+      <Cut
+        f="pitch-collabs.webp"
+        alt="Board of brand crossover references: Jet-Puffed x Kizik shoes, Wrangler x Made In, Chili's x Tecovas boots"
+        title="Swag as a crossover."
+        why="Hit a budget wall, which is how we landed on something simple."
+      />
     ),
   },
   {
