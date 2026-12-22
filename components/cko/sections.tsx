@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { R, Site, useOn, type SectionDef } from "./Site";
 import { Book, ColorScale, Cycle, src } from "./pieces";
 import { Letters, PenDraw } from "./marks";
@@ -218,6 +219,50 @@ function PastThemes() {
   );
 }
 
+// Pairs for the mark's color pickers: fill, then outline.
+const MARK_COLORS: { name: string; f: string; s: string }[] = [
+  { name: "White", f: "#ffffff", s: "#282c33" },
+  { name: "Blue", f: "#2888fa", s: "#b5d6ff" },
+  { name: "Pink", f: "#ff80df", s: "#fec1ef" },
+  { name: "Orange", f: "#fc9432", s: "#ffca73" },
+  { name: "Green", f: "#54c45e", s: "#8ee895" },
+  { name: "Charcoal", f: "#282c33", s: "#ffffff" },
+];
+
+/** The pen-tool reference, then the drawn letters lift off the canvas and settle as the white mark. */
+function PenSection() {
+  const bare = useOn(1);
+  const [pick, setPick] = useState(0);
+  const c = MARK_COLORS[pick];
+  return (
+    <div className="ck-pensec" data-bare={bare ? "" : undefined}>
+      <div className="ck-pensec-head">
+        <Head eyebrow="Inspiration" title="And our own pen tool." lede="Drawn like a marker on a Lucid canvas, so it feels made by hand." />
+      </div>
+      <R a="up" d={0.2} className="ck-pen-stage">
+        <PenDraw d={0.9} bare={bare} fill={bare ? c.f : undefined} line={bare ? c.s : undefined} />
+      </R>
+      <div className="ck-pensec-foot" data-noadvance="">
+        <p className="ck-lede">Bubble letters, full of air. Bold enough for a stage, friendly enough for a sticker.</p>
+        <div className="ck-picks" role="group" aria-label="Logo color">
+          {MARK_COLORS.map((m, i) => (
+            <button
+              key={m.name}
+              type="button"
+              className="ck-pick"
+              aria-label={m.name}
+              aria-pressed={pick === i}
+              tabIndex={bare ? 0 : -1}
+              style={{ background: m.f, boxShadow: `inset 0 0 0 4px ${m.s}` }}
+              onClick={() => setPick(i)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const SCREENS = ["screen-blue.webp", "screen-charcoal.webp", ...Array.from({ length: 12 }, (_, i) => `slide-${String(i + 1).padStart(2, "0")}.webp`)];
 
 const sections: SectionDef[] = [
@@ -430,34 +475,16 @@ const sections: SectionDef[] = [
   {
     id: "pen",
     label: "The pen tool",
-    minutes: 1.5,
-    notes: <p>The other reference was in our own product: Lucid’s freehand pen. Drawing the letters with it made the mark feel like a marker drew it, not a type tool.</p>,
-    content: (
-      <>
-        <Head eyebrow="Inspiration" title="And our own pen tool." lede="Drawn like a marker on a Lucid canvas, so it feels made by hand." />
-        <R a="up" d={0.2} className="ck-pen-stage">
-          <PenDraw d={0.9} />
-        </R>
-      </>
-    ),
-  },
-  {
-    id: "mark",
-    label: "The mark",
-    minutes: 2,
+    steps: 1,
+    minutes: 3,
     notes: (
       <>
-        <p>Bubble letters: loud, friendly and a little weird, which is what concept 3 asked for.</p>
+        <p>The other reference was in our own product: Lucid’s freehand pen. Drawing the letters with it made the mark feel like a marker drew it, not a type tool.</p>
+        <p>Next press lifts the letters off the canvas and they settle as the mark. Bubble letters: loud, friendly and a little weird, which is what concept 3 asked for.</p>
+        <p>The swatches under it recolor the mark live, to show it holds up in every CKO color.</p>
       </>
     ),
-    content: (
-      <div className="ck-center ck-mark">
-        <Letters alt="The CKO mark in bubble letters" className="ck-mark-logo" d={0.2} gap={0.2} />
-        <R a="up" d={1.4} as="p" className="ck-lede">
-          Bubble letters, full of air. Bold enough for a stage, friendly enough for a sticker.
-        </R>
-      </div>
-    ),
+    content: <PenSection />,
   },
   {
     id: "system",
